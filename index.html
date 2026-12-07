@@ -34,15 +34,29 @@ header p{margin:0;font-weight:700;color:var(--muted)}
 .status .tag{font-size:13px;padding:3px 10px;border-radius:99px;border:2px solid var(--line);white-space:nowrap}
 .tag.book{background:#c9f2d7;color:#0d3d22}.tag.free{background:#ffd0d0;color:#5a0d0e}.tag.over{background:#d6e2ff;color:#0e2563}
 .bframe{padding:10px;border-radius:18px;background:#141414;box-shadow:7px 7px 0 var(--shadow);border:3px solid var(--line)}
-.board{position:relative;container-type:inline-size;aspect-ratio:1;width:100%;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));border-radius:8px;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation}
-.sq{position:relative;border:0;padding:0;margin:0;display:grid;place-items:center;cursor:pointer;background:var(--lt);font-family:"Noto Sans Symbols 2","Segoe UI Symbol","DejaVu Sans",sans-serif;font-size:10cqw;line-height:1}
+.board{position:relative;container-type:inline-size;aspect-ratio:1;width:100%;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));border-radius:8px;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none}
+.sq{position:relative;border:0;padding:0;margin:0;display:block;cursor:pointer;background:var(--lt)}
 .sq.d{background:var(--dk)}
 .sq:focus-visible{outline:4px solid var(--blue);outline-offset:-4px;z-index:2}
 .sq .co{position:absolute;font:800 2.1cqw/1 Nunito,sans-serif;opacity:.7;pointer-events:none}
 .sq .co.f{right:3px;bottom:2px}.sq .co.r{left:3px;top:3px}
 .sq.d .co{color:var(--lt)}.sq:not(.d) .co{color:var(--dk)}
-.pc{pointer-events:none;transform:translateY(-3%);paint-order:stroke fill;-webkit-text-stroke:.35cqw #141414}
-.pc.w{color:#fff}.pc.b{color:#141414;-webkit-text-stroke:.2cqw #141414}
+.pc{position:absolute;inset:4%;width:92%;height:92%;pointer-events:none;overflow:visible;filter:drop-shadow(0 .45cqw 0 rgba(0,0,0,.28))}
+.pc.w,svg.w{--pf:url(#gw);--ps:#1b1b1b;--pd:#1b1b1b;--ph:rgba(255,255,255,.9)}
+.pc.b,svg.b{--pf:url(#gb);--ps:#0b0b0d;--pd:#e9e3d3;--ph:rgba(255,255,255,.28)}
+.sq.lift .pc{opacity:.25}
+.ghost{position:fixed;z-index:60;pointer-events:none;transform:translate(-50%,-55%) scale(1.12);filter:drop-shadow(0 8px 6px rgba(0,0,0,.35))}
+.sq.mark::before{content:"";position:absolute;inset:5%;border-radius:50%;border:.7cqw solid #1f9d55;opacity:.85;z-index:1}
+.tray{display:flex;align-items:center;gap:2px;min-height:30px;padding:0 4px;font-weight:900;font-size:14px;color:var(--muted)}
+.tray svg{width:24px;height:24px;margin-right:-7px;overflow:visible}
+.tray b{margin-left:12px;color:var(--ink)}
+.tray svg.b{filter:drop-shadow(0 0 1.5px rgba(255,255,255,.55))}
+.tray .who{margin-right:10px;color:var(--ink)}
+.promo{position:absolute;inset:0;z-index:5;background:rgba(20,20,20,.55);display:grid;place-items:center}
+.promo div{display:flex;gap:8px;background:var(--card);padding:10px;border-radius:14px;border:3px solid var(--line)}
+.promo button{width:min(16cqw,84px);aspect-ratio:1;position:relative;border:3px solid var(--line);border-radius:10px;background:var(--lt);cursor:pointer}
+.btn.mute{min-width:44px}
+.kbd{font-size:13px;color:var(--muted);margin:0}
 .sq.last::after{content:"";position:absolute;inset:0;background:rgba(255,216,77,.55)}
 .sq.sel::after{content:"";position:absolute;inset:0;background:rgba(45,108,255,.45)}
 .sq.hint::before{content:"";position:absolute;inset:3px;border:4px dashed var(--blue);border-radius:8px;animation:pulse 1s ease-in-out infinite alternate;z-index:1}
@@ -50,7 +64,7 @@ header p{margin:0;font-weight:700;color:var(--muted)}
 .sq.d.chk{background:radial-gradient(circle,#ff4b4b 0,#ff4b4b55 45%,transparent 70%),var(--dk)}
 .sq .dot{position:absolute;width:28%;height:28%;border-radius:50%;background:rgba(20,20,20,.28);z-index:1}
 .sq .ring{position:absolute;inset:6%;border-radius:50%;border:.9cqw solid rgba(20,20,20,.28);z-index:1}
-.sq .pc{position:relative;z-index:2}
+.sq .pc{z-index:2}
 #arrows{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
 @keyframes pulse{from{opacity:.45}to{opacity:1}}
 .legend{display:flex;flex-wrap:wrap;gap:8px}
@@ -71,6 +85,9 @@ select{width:100%;min-height:44px;font-size:16px;padding:8px 10px;border:3px sol
 .chip{font-size:13px;font-weight:800;padding:2px 10px;border-radius:99px;border:2px solid var(--line)}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 input[type=range]{width:100%;accent-color:var(--blue);height:28px}
+.themes{display:flex;flex-wrap:wrap;gap:8px}
+.th{width:44px;height:44px;border-radius:10px;border:3px solid var(--line);cursor:pointer;padding:0;background:linear-gradient(135deg,var(--a) 50%,var(--b) 50%)}
+.th[aria-pressed=true]{outline:3px solid var(--blue);outline-offset:2px}
 .chk2{display:flex;gap:8px;align-items:center;font-weight:700;font-size:15px;min-height:32px;cursor:pointer}
 .chk2 input{width:20px;height:20px;accent-color:var(--blue)}
 /* meme card */
@@ -111,7 +128,7 @@ input[type=range]{width:100%;accent-color:var(--blue);height:28px}
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
 #confetti i{position:absolute;top:-20px;width:10px;height:16px;animation:fall 1.8s linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
-@media(prefers-reduced-motion:reduce){.meme.pop .face,.sq.hint::before,#confetti i{animation:none}#confetti{display:none}}
+@media(prefers-reduced-motion:reduce){.pc{transition:none!important}.meme.pop .face,.sq.hint::before,#confetti i{animation:none}#confetti{display:none}}
 </style>
 </head>
 <body>
@@ -120,13 +137,17 @@ input[type=range]{width:100%;accent-color:var(--blue);height:28px}
  <div class="main">
   <div class="boardcol">
    <div class="box status"><span id="turn">Your move</span><span id="mode" class="tag book">In book</span></div>
+   <div class="tray" id="trayTop"></div>
    <div class="bframe"><div class="board" id="board" role="grid" aria-label="Chess board"></div></div>
+   <div class="tray" id="trayBot"></div>
    <div class="legend">
     <button class="btn hot" id="hintBtn">Hint</button>
     <button class="btn" id="undoBtn">Undo</button>
     <button class="btn" id="flipBtn">Flip board</button>
     <button class="btn go" id="newBtn">New game</button>
+    <button class="btn mute" id="muteBtn" aria-label="Toggle sound">🔊</button>
    </div>
+   <p class="kbd">Click or drag pieces. Right-click drag to draw your own arrows. Keys: H hint, U undo, F flip, N new game, M mute.</p>
   </div>
   <div class="side">
    <div class="box meme" id="meme"><div class="top" id="memeTop">Pick an opening</div><div class="face" id="memeFace">♟️</div>
@@ -139,6 +160,8 @@ input[type=range]{width:100%;accent-color:var(--blue);height:28px}
     <div class="chips" id="chips"></div>
     <div><label class="l" for="chaos">Surprise level: <span id="chaosV"></span></label>
      <input type="range" id="chaos" min="0" max="60" step="5" value="15"></div>
+    <div><span class="l">Board theme</span><div class="themes" id="themes"></div></div>
+    <label class="chk2"><input type="checkbox" id="lastArrow" checked> Arrow for the last move</label>
     <label class="chk2"><input type="checkbox" id="wheels"> Training wheels: show the book move before I play</label>
    </div>
    <div class="box stats"><div><strong id="xp">0</strong><span>XP</span></div><div id="stBox"><strong id="streak">0</strong><span>Streak</span><small id="best">Best 0</small></div><div><strong id="days">0</strong><span>Day streak</span><small id="daysNote">Play daily</small></div><div><strong id="mastered">0/0</strong><span>Lines mastered</span></div></div>
@@ -149,19 +172,73 @@ input[type=range]{width:100%;accent-color:var(--blue);height:28px}
  </div>
 </div>
 <div id="confetti"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <linearGradient id="gw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#f6f0e2"/><stop offset="1" stop-color="#d8ccb0"/></linearGradient>
+ <linearGradient id="gb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6b6b78"/><stop offset=".5" stop-color="#2e2e36"/><stop offset="1" stop-color="#0f0f13"/></linearGradient>
+ <g id="base"><path d="M21 90Q21 79 33 77H67Q79 79 79 90Z"/><path d="M27 87H73" fill="none" stroke="var(--ph)" stroke-width="2.2"/></g>
+ <symbol id="P-p" viewBox="0 0 100 100"><g fill="var(--pf)" stroke="var(--ps)" stroke-width="3.4" stroke-linejoin="round">
+  <path d="M37 77Q40 62 44 54H56Q60 62 63 77Z"/><ellipse cx="50" cy="53" rx="14" ry="5"/><circle cx="50" cy="36" r="13"/><use href="#base"/></g>
+  <path d="M43 30Q46 26 51 26" fill="none" stroke="var(--ph)" stroke-width="2.6" stroke-linecap="round"/></symbol>
+ <symbol id="P-r" viewBox="0 0 100 100"><g fill="var(--pf)" stroke="var(--ps)" stroke-width="3.4" stroke-linejoin="round">
+  <path d="M33 77L36 42H64L67 77Z"/><rect x="29" y="70" width="42" height="8" rx="2.5"/><path d="M28 42V19H38V26H45V19H55V26H62V19H72V42Z"/><rect x="31" y="39" width="38" height="7" rx="2.5"/><use href="#base"/></g>
+  <path d="M41 50V66" stroke="var(--ph)" stroke-width="2.6" stroke-linecap="round"/></symbol>
+ <symbol id="P-b" viewBox="0 0 100 100"><g fill="var(--pf)" stroke="var(--ps)" stroke-width="3.4" stroke-linejoin="round">
+  <path d="M41 66Q43 72 36 78H64Q57 72 59 66Z"/><circle cx="50" cy="14" r="5.5"/><path d="M50 20C66 31 69 47 62 59H38C31 47 34 31 50 20Z"/><rect x="34" y="58" width="32" height="8" rx="3"/><use href="#base"/></g>
+  <path d="M57 32L47 44" stroke="var(--pd)" stroke-width="3.4" stroke-linecap="round"/><path d="M42 36Q44 30 48 27" fill="none" stroke="var(--ph)" stroke-width="2.4" stroke-linecap="round"/></symbol>
+ <symbol id="P-n" viewBox="0 0 100 100"><g fill="var(--pf)" stroke="var(--ps)" stroke-width="3.4" stroke-linejoin="round">
+  <path d="M33 78C32 66 42 59 47 50C41 53 35 57 29 61C22 64 15 59 18 52C22 43 31 36 37 28L39 15L47 25C62 23 76 35 75 57C75 66 70 72 70 78Z"/><use href="#base"/></g>
+  <circle cx="43" cy="35" r="3" fill="var(--pd)"/><circle cx="22" cy="54" r="1.8" fill="var(--pd)"/>
+  <path d="M51 29C63 31 70 42 69 58" fill="none" stroke="var(--ph)" stroke-width="2.6" stroke-linecap="round"/><path d="M58 30Q66 26 70 32M63 40Q71 37 73 44" fill="none" stroke="var(--pd)" stroke-width="2.2" stroke-linecap="round"/></symbol>
+ <symbol id="P-q" viewBox="0 0 100 100"><g fill="var(--pf)" stroke="var(--ps)" stroke-width="3.4" stroke-linejoin="round">
+  <path d="M37 70Q39 75 31 78H69Q61 75 63 70Z"/><path d="M24 34L33 54L37 24L44 47L50 20L56 47L63 24L67 54L76 34L66 66H34Z"/>
+  <circle cx="24" cy="32" r="4.6"/><circle cx="37" cy="22" r="4.6"/><circle cx="50" cy="17" r="4.6"/><circle cx="63" cy="22" r="4.6"/><circle cx="76" cy="32" r="4.6"/>
+  <rect x="32" y="63" width="36" height="8" rx="3"/><use href="#base"/></g>
+  <path d="M37 58H63" stroke="var(--pd)" stroke-width="2.4" stroke-linecap="round"/></symbol>
+ <symbol id="P-k" viewBox="0 0 100 100"><g fill="var(--pf)" stroke="var(--ps)" stroke-width="3.4" stroke-linejoin="round">
+  <path d="M37 70Q39 75 31 78H69Q61 75 63 70Z"/><path d="M46 5H54V11H60V18H54V27H46V18H40V11H46Z"/>
+  <path d="M31 66C18 50 25 30 41 33Q50 25 59 33C75 30 82 50 69 66Z"/><rect x="32" y="63" width="36" height="8" rx="3"/><use href="#base"/></g>
+  <path d="M50 34V60M36 52H64" stroke="var(--pd)" stroke-width="2.4" stroke-linecap="round"/><path d="M30 48Q31 39 38 37" fill="none" stroke="var(--ph)" stroke-width="2.4" stroke-linecap="round"/></symbol>
+</defs></svg>
 <script src="chess.js"></script>
 <script src="openings.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
-const GLYPH={k:"♚",q:"♛",r:"♜",b:"♝",n:"♞",p:"♟"};
+const PIECE=(t,c,cls="pc")=>`<svg class="${cls} ${c}" viewBox="0 0 100 100"><use href="#P-${t}"/></svg>`;
+const NAME={p:"pawn",n:"knight",b:"bishop",r:"rook",q:"queen",k:"king"};
+const THEMES=[["Coral","#fff3d6","#e07a5f"],["Classic","#f0d9b5","#b58863"],["Tournament","#eeeed2","#769656"],["Ocean","#e3eefa","#5b8bc9"],["Candy","#ffe6f2","#f27fb2"],["Midnight","#c9ccd6","#4a4f63"]];
+/* ---------- sound: tiny WebAudio synth, no files ---------- */
+let AC=null,muted=false;try{muted=localStorage.getItem("bob-mute")==="1"}catch(e){}
+function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==="suspended")AC.resume().catch(()=>{});return AC}
+function tone(f,d,{type="sine",vol=.18,at=0,to=null}={}){const a=ac();if(!a||muted)return;const t=a.currentTime+at,o=a.createOscillator(),g=a.createGain();
+ o.type=type;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.008);g.gain.exponentialRampToValueAtTime(.0008,t+d);o.connect(g).connect(a.destination);o.start(t);o.stop(t+d+.02)}
+function knock(freq,vol,at=0,dur=.07){const a=ac();if(!a||muted)return;const t=a.currentTime+at,n=Math.floor(a.sampleRate*dur),buf=a.createBuffer(1,n,a.sampleRate),d=buf.getChannelData(0);
+ for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,4);const src=a.createBufferSource(),bp=a.createBiquadFilter(),g=a.createGain();
+ src.buffer=buf;bp.type="bandpass";bp.frequency.value=freq;bp.Q.value=1.4;g.gain.value=vol;src.connect(bp).connect(g).connect(a.destination);src.start(t)}
+const SFX={
+ move:()=>{knock(1700,1.1);tone(320,.05,{vol:.06})},
+ capture:()=>{knock(900,1.6);tone(140,.12,{vol:.22,to:70});knock(2200,.5,.03)},
+ castle:()=>{knock(1700,1);knock(1500,1,.11)},
+ check:()=>{tone(988,.18,{vol:.12,type:"triangle"});tone(1318,.25,{vol:.1,type:"triangle",at:.09})},
+ good:()=>[523,659,784].forEach((f,i)=>tone(f,.14,{type:"square",vol:.045,at:.12+i*.06})),
+ bad:()=>[392,370,349].forEach((f,i)=>tone(f,i===2?.55:.22,{type:"sawtooth",vol:.07,at:.12+i*.24,to:i===2?300:null})),
+ wild:()=>{tone(180,.25,{vol:.16,to:720,at:.1});tone(720,.25,{vol:.12,to:240,at:.35})},
+ hint:()=>[1568,2093,2637].forEach((f,i)=>tone(f,.2,{vol:.05,at:i*.07})),
+ milestone:()=>[392,523,659,784,1047].forEach((f,i)=>tone(f,i===4?.4:.12,{type:"square",vol:.05,at:.1+i*.08})),
+ fanfare:()=>{[523,523,523,698,880,784,1047].forEach((f,i)=>tone(f,i>5?.6:.13,{type:"square",vol:.05,at:.1+[0,.12,.24,.36,.6,.84,.96][i]}));tone(262,1.2,{type:"triangle",vol:.08,at:.96})},
+ lose:()=>[523,466,415,349].forEach((f,i)=>tone(f,.35,{type:"triangle",vol:.12,at:i*.3})),
+ rewind:()=>tone(900,.25,{type:"triangle",vol:.08,to:250}),
+ start:()=>[659,784,1047].forEach((f,i)=>tone(f,.12,{type:"triangle",vol:.09,at:i*.08}))};
+const sfx=k=>{try{SFX[k]&&SFX[k]()}catch(e){}};
+function moveSound(mv){if(game.in_check())sfx("check");if(mv.flags.includes("k")||mv.flags.includes("q"))sfx("castle");else if(mv.captured)sfx("capture");else sfx("move")}
 const VAL={p:100,n:320,b:330,r:500,q:900,k:0};
 const MEMES={
  good:[["🧠","Galaxy brain","Book move. Theory nerd unlocked."],["📈","Stonks","Your position: up only."],["😎","Deal with it","Textbook. Literally."],["🗿","Gigachad move","Calm, correct, no notes."],["🐐","GOAT behaviour","Magnus is taking notes."],["🫡","Respect","That's the move the grandmasters play."]],
  bad:[["🤡","Bro thought","That's not the book move."],["💀","Instant regret","Theory says otherwise."],["🔥","This is fine","Everything is fine. It's not the book move."],["🫠","Skill issue?","Close, but the book wants something else."],["🙈","Nope","Theory has left the chat."]],
  wild:[["🌶️","Plot twist!","Claude went off-book. Real opponents do that."],["🎲","Chaos mode","No theory here. Time to think for yourself."],["🦆","Unexpected","Not in the book. Punish it if you can!"]],
  opp:[["📚","Claude knows theory too","Book reply. Your turn."],["🤓","Actually…","That's the textbook answer. Keep going."],["♟️","Respectable","Claude stays in the book."]]};
-let opening,line=0,game=new Chess(),flipped=false,sel=null,legal=[],hintStage=0,hintMove=null,
+let anim=null,drag=null,marks=new Set(),userArrows=[],rdown=null,promo=null,opening,line=0,game=new Chess(),flipped=false,sel=null,legal=[],hintStage=0,hintMove=null,
  busy=false,pending=false,clean=true,token=0,sampler=null,wrong=new Set(),userSide="w";
 let store={xp:0,streak:0,best:0,days:0,lastDay:"",mastered:{}};
 try{store=Object.assign(store,JSON.parse(localStorage.getItem("bob-store")||"{}"))}catch(e){}
@@ -189,15 +266,30 @@ function render(){
  for(let r=0;r<8;r++)for(let c=0;c<8;c++){const s=sqName(c,r),p=game.get(s),dark=(r+c)%2===1;
   const cls=["sq",dark?"d":"",last&&(last.from===s||last.to===s)?"last":"",sel===s?"sel":"",chk===s?"chk":"",hintStage&&hintMove&&(hintMove.from===s||(hintStage>1&&hintMove.to===s))?"hint":""].join(" ");
   const tgt=legal.find(m=>m.to===s);
-  h+=`<button class="${cls}" data-s="${s}" aria-label="${s}${p?" "+(p.color==="w"?"white ":"black ")+p.type:""}">`+
+  h+=`<button class="${cls}${marks.has(s)?" mark":""}${drag&&drag.from===s?" lift":""}" data-s="${s}" aria-label="${s}${p?" "+(p.color==="w"?"white ":"black ")+NAME[p.type]:""}">`+
    (c===0?`<span class="co r">${s[1]}</span>`:"")+(r===7?`<span class="co f">${s[0]}</span>`:"")+
    (tgt?(p?'<span class="ring"></span>':'<span class="dot"></span>'):"")+
-   (p?`<span class="pc ${p.color}">${GLYPH[p.type]}︎</span>`:"")+"</button>"}
+   (p?PIECE(p.type,p.color):"")+"</button>"}
  let ar="";
+ if(last&&$("lastArrow").checked)ar+=arrow(last.from,last.to,last.color===userSide?"#2d6cff":"#ff7a1a",.6);
+ userArrows.forEach(([f,t])=>ar+=arrow(f,t,"#1f9d55",.8));
  if(hintStage>1&&hintMove)ar+=arrow(hintMove.from,hintMove.to,"#2d6cff",.85);
  else if($("wheels").checked&&game.turn()===userSide&&!pending){const n=bookNext(hist());n.forEach(x=>{const m=sanToMove(x.san);if(m)ar+=arrow(m.from,m.to,"#1f9d55",x.main?.7:.4)})}
- b.innerHTML=h+`<svg id="arrows" viewBox="0 0 8 8">${ar}</svg>`;
- renderSide()}
+ b.innerHTML=h+`<svg id="arrows" viewBox="0 0 8 8">${ar}</svg>`+(promo?`<div class="promo"><div>${"qrbn".split("").map(t=>`<button data-promo="${t}" aria-label="Promote to ${NAME[t]}">${PIECE(t,userSide)}</button>`).join("")}</div></div>`:"");
+ if(anim){const slide=(f,t)=>{const el=b.querySelector(`.sq[data-s="${t}"] .pc`);if(!el)return;const[a1,b1]=center(f),[a2,b2]=center(t);
+   el.style.transition="none";el.style.transform=`translate(${(a1-a2)*108.7}%,${(b1-b2)*108.7}%)`;el.getBoundingClientRect();
+   el.style.transition="transform .2s cubic-bezier(.2,.8,.3,1)";el.style.transform=""};
+  slide(anim.from,anim.to);if(anim.flags.includes("k")||anim.flags.includes("q")){const rk=anim.to[1],k=anim.flags.includes("k");slide((k?"h":"a")+rk,(k?"f":"d")+rk)}anim=null}
+ renderTrays();renderSide()}
+function renderTrays(){const cnt={w:{},b:{}},init={p:8,n:2,b:2,r:2,q:1};
+ for(const f of "abcdefgh")for(let r=1;r<=8;r++){const p=game.get(f+r);if(p)cnt[p.color][p.type]=(cnt[p.color][p.type]||0)+1}
+ const tray=(col)=>{/* pieces of the other colour that `col` has captured */const o=col==="w"?"b":"w";let h="",mat=0;
+  for(const t of "qrbnp"){const lost=Math.max(0,init[t]-(cnt[o][t]||0));for(let i=0;i<lost;i++)h+=PIECE(t,o,"")}
+  for(const t of "qrbnp"){mat+=(VAL[t]/100|0)*((cnt[col][t]||0)-(cnt[o][t]||0))}
+  return {h,mat:Math.round(mat)}};
+ const me=tray(userSide),them=tray(userSide==="w"?"b":"w");
+ $("trayTop").innerHTML=`<span class="who">Claude</span>${them.h}${them.mat>0?`<b>+${them.mat}</b>`:""}`;
+ $("trayBot").innerHTML=`<span class="who">You</span>${me.h}${me.mat>0?`<b>+${me.mat}</b>`:""}`}
 function findKing(col){for(const f of "abcdefgh")for(let r=1;r<=8;r++){const p=game.get(f+r);if(p&&p.type==="k"&&p.color===col)return f+r}}
 function sanToMove(san){return game.moves({verbose:true}).find(m=>m.san===san)}
 function renderSide(){
@@ -221,42 +313,75 @@ function say(text,src){$("say").textContent=text;if(src)$("src").textContent=src
 function confetti(){const c=$("confetti");c.innerHTML=Array.from({length:70},()=>`<i style="left:${Math.random()*100}%;background:${pick(["#ffd84d","#2d6cff","#e07a5f","#1f9d55","#fff"])};animation-delay:${Math.random()*.6}s;animation-duration:${1.4+Math.random()}s"></i>`).join("");setTimeout(()=>c.innerHTML="",3000)}
 
 /* ---------- user input ---------- */
-$("board").addEventListener("click",e=>{
- const t=e.target.closest(".sq");if(!t||busy||pending||game.game_over()||game.turn()!==userSide)return;
- const s=t.dataset.s,p=game.get(s);
- if(sel&&legal.some(m=>m.to===s)){const m=legal.find(x=>x.to===s&&(!x.promotion||x.promotion==="q"));userMove(m);return}
- if(p&&p.color===userSide){sel=s;legal=game.moves({square:s,verbose:true})}else{sel=null;legal=[]}
- render()});
-function userMove(m){
- const before=bookNext(hist());sel=null;legal=[];hintStage=0;hintMove=null;
- const mv=game.move({from:m.from,to:m.to,promotion:"q"});if(!mv)return render();
+const locked=()=>busy||pending||promo||game.game_over()||game.turn()!==userSide;
+function tryTo(s,noAnim){const ms=legal.filter(m=>m.to===s);if(!ms.length)return false;
+ if(ms[0].promotion){promo={from:ms[0].from,to:s};render();return true}
+ userMove(ms[0],null,noAnim);return true}
+function pickSq(s){const p=game.get(s);
+ if(sel&&tryTo(s))return;
+ if(p&&p.color===userSide&&sel!==s){sel=s;legal=game.moves({square:s,verbose:true})}else{sel=null;legal=[]}render()}
+const B=$("board");
+B.addEventListener("contextmenu",e=>e.preventDefault());
+B.addEventListener("pointerdown",e=>{const t=e.target.closest(".sq"),pb=e.target.closest("[data-promo]");
+ ac();
+ if(pb&&promo){const pr=promo;promo=null;userMove({from:pr.from,to:pr.to},pb.dataset.promo);return}
+ if(!t)return;const s=t.dataset.s;
+ if(e.button===2){rdown=s;return}
+ if(e.button!==0)return;
+ if(marks.size||userArrows.length){marks.clear();userArrows=[]}
+ if(locked()){render();return}
+ const p=game.get(s);
+ if(sel&&legal.some(m=>m.to===s)){tryTo(s);return}
+ if(p&&p.color===userSide){const again=sel===s;sel=s;legal=game.moves({square:s,verbose:true});
+  const r=t.getBoundingClientRect(),g=document.createElement("div");g.className="ghost";g.style.width=r.width+"px";g.style.height=r.height+"px";
+  g.innerHTML=PIECE(p.type,p.color).replace('class="pc','style="position:absolute;inset:0;width:100%;height:100%" class="');
+  drag={from:s,g,x:e.clientX,y:e.clientY,moved:false,again};try{B.setPointerCapture(e.pointerId)}catch(_){}
+  render()}else{sel=null;legal=[];render()}});
+B.addEventListener("pointermove",e=>{if(!drag)return;
+ if(!drag.moved&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>5){drag.moved=true;document.body.appendChild(drag.g);B.querySelector(`.sq[data-s="${drag.from}"]`)?.classList.add("lift")}
+ if(drag.moved){drag.g.style.left=e.clientX+"px";drag.g.style.top=e.clientY+"px"}});
+B.addEventListener("pointerup",e=>{
+ if(e.button===2&&rdown){const t=document.elementFromPoint(e.clientX,e.clientY)?.closest(".sq"),to=t&&t.dataset.s;
+  if(to===rdown){marks.has(to)?marks.delete(to):marks.add(to)}
+  else if(to){const i=userArrows.findIndex(a=>a[0]===rdown&&a[1]===to);i>=0?userArrows.splice(i,1):userArrows.push([rdown,to])}
+  rdown=null;render();return}
+ if(!drag)return;const d=drag;drag=null;d.g.remove();
+ if(d.moved){const t=document.elementFromPoint(e.clientX,e.clientY)?.closest(".sq");if(t&&tryTo(t.dataset.s,true))return;render();return}
+ if(d.again){sel=null;legal=[];render()}});
+B.addEventListener("pointercancel",()=>{if(drag){drag.g.remove();drag=null;render()}});
+B.addEventListener("click",e=>{if(e.detail!==0)return;/* keyboard activation */const t=e.target.closest(".sq");if(!t||locked())return;pickSq(t.dataset.s)});
+function userMove(m,promoType,noAnim){
+ const before=bookNext(hist());sel=null;legal=[];hintStage=0;hintMove=null;promo=null;
+ const mv=game.move({from:m.from,to:m.to,promotion:promoType||"q"});if(!mv)return render();
+ if(!noAnim)anim=mv;moveSound(mv);
  if(before.length){
   if(before.some(b=>b.san===mv.san)){store.streak++;store.xp+=10+Math.min(store.streak,20);const rec=store.streak>store.best&&store.best>0;if(store.streak>store.best)store.best=store.streak;
    const newDay=bumpDay();save();
    if(!checkComplete()){const ms=MILESTONES[store.streak];
+    sfx(ms?"milestone":"good");
     if(ms)meme("good",ms[1],ms[0],ms[2]+(rec?" New personal best!":""));
     else if(newDay&&store.days>1)meme("good",store.days+"-day streak!","📅","You came back. Consistency is the real cheat code.");
     else memeFrom("good",mv.captured?"Book move and a free snack. Om nom.":undefined)}
    render();return opponent()}
   wrong.add(hist().length-1);clean=false;lose();save();pending=true;
-  const exp=before.map(b=>b.san).join(" or ");
+  const exp=before.map(b=>b.san).join(" or ");sfx("bad");
   meme("bad",pick(MEMES.bad)[1],pick(MEMES.bad)[0],`The book plays ${exp} here. Take it back, or play on and see what happens.`,true);
   render();return}
  if(mv.captured)meme("good","Om nom nom","🍽️","You grabbed a "+({p:"pawn",n:"knight",b:"bishop",r:"rook",q:"queen"})[mv.captured]+".");
  else if(game.in_check())meme("good","Check!","👀","Claude's king is feeling the heat.");
  render();if(!endCheck())opponent()}
-$("takeBack").onclick=()=>{game.undo();wrong.delete(hist().length);pending=false;meme("","Try again","🔁","You've got this. Hit Hint if you're stuck.");render()};
-$("playOn").onclick=()=>{pending=false;meme("wild","Freestyle mode","🎸","Off the book. Every move from here is yours.");render();if(!endCheck())opponent()};
+$("takeBack").onclick=()=>{sfx("rewind");game.undo();wrong.delete(hist().length);pending=false;meme("","Try again","🔁","You've got this. Hit Hint if you're stuck.");render()};
+$("playOn").onclick=()=>{sfx("wild");pending=false;meme("wild","Freestyle mode","🎸","Off the book. Every move from here is yours.");render();if(!endCheck())opponent()};
 
 function checkComplete(){
  const h=hist(),fl=fullLine(h);if(!fl||bookNext(h).length)return false;
  store.xp+=50;const arr=store.mastered[opening.id]=store.mastered[opening.id]||[];
- if(clean&&!arr.includes(fl.name))arr.push(fl.name);save();confetti();
+ if(clean&&!arr.includes(fl.name))arr.push(fl.name);save();confetti();sfx("fanfare");
  meme("good","Opening complete!","🎉",`You know the ${fl.name}${clean?" (mastered!)":""}. Keep playing against Claude, or start a new game.`);
  return true}
 function endCheck(){if(!game.game_over())return false;
- if(game.in_checkmate()){if(game.turn()===userSide){meme("bad","Got mated","😭","Claude wins this one. Rematch?");say("GG! Hit New game for a rematch.")}
-  else{store.xp+=100;save();confetti();meme("good","Checkmate. GG EZ","👑","You beat Claude! +100 XP.");say("Okay, okay. You got me. Well played.")}}
+ if(game.in_checkmate()){if(game.turn()===userSide){meme("bad","Got mated","😭","Claude wins this one. Rematch?");sfx("lose");say("GG! Hit New game for a rematch.")}
+  else{store.xp+=100;save();confetti();sfx("fanfare");meme("good","Checkmate. GG EZ","👑","You beat Claude! +100 XP.");say("Okay, okay. You got me. Well played.")}}
  else meme("","It's a draw","🤝","Nobody wins, nobody cries.");
  render();return true}
 
@@ -274,6 +399,7 @@ async function opponent(){
   const r=await claudeMove(cands.map(c=>c.san));if(my!==token)return;san=r.san;quip=r.quip}
  busy=false;
  const mv=game.move(san);if(!mv){render();return}
+ anim=mv;moveSound(mv);if(wild)setTimeout(()=>sfx("wild"),150);
  if(endCheck())return;
  if(!checkComplete()){
   if(wild)memeFrom("wild");
@@ -310,14 +436,18 @@ function evalPos(g){if(g.in_checkmate())return g.turn()==="w"?-1e5:1e5;if(g.in_d
 function search(g,d,a,b){if(d===0||g.game_over())return evalPos(g);const max=g.turn()==="w";
  for(const m of g.moves()){g.move(m);const v=search(g,d-1,a,b);g.undo();if(max){if(v>a)a=v}else{if(v<b)b=v}if(a>=b)break}return max?a:b}
 function engineMove(pool,noise){const max=game.turn()==="w";let best=null,bv=-Infinity;
- for(const m of pool){game.move(m);let v=search(game,2,-Infinity,Infinity);game.undo();v=(max?v:-v)+Math.random()*40*noise;if(v>bv){bv=v;best=m}}return best||pool[0]}
+ const early=hist().length<24,vm=game.moves({verbose:true});
+ for(const m of pool){const d=vm.find(x=>x.san===m)||{},home=d.from&&(d.from[1]==="1"||d.from[1]==="8");
+  let bias=0;if(d.flags&&(d.flags.includes("k")||d.flags.includes("q")))bias+=70;
+  else if(early){if((d.piece==="n"||d.piece==="b")&&home)bias+=18;if(d.piece==="r"||d.piece==="k")bias-=35;if(d.piece==="q")bias-=12}
+  game.move(m);let v=search(game,2,-Infinity,Infinity);game.undo();v=(max?v:-v)+bias+Math.random()*40*noise;if(v>bv){bv=v;best=m}}return best||pool[0]}
 
 /* ---------- hint ---------- */
 $("hintBtn").onclick=async()=>{
  if(busy||pending||game.turn()!==userSide)return;
  const cands=bookNext(hist());
  if(!hintMove){const san=cands.length?(cands.find(c=>c.main)||cands[0]).san:engineMove(game.moves(),.2);hintMove=sanToMove(san)}
- if(hintStage===0)lose();hintStage=Math.min(2,hintStage+1);save();render();
+ if(hintStage===0)lose();hintStage=Math.min(2,hintStage+1);save();sfx("hint");render();
  if(hintStage===1){meme("","Hint 1 of 2","🕵️","Look at the glowing piece. Where does it want to go? Press Hint again to see.");return}
  meme("","Here's the move","💡",`${hintMove.san}${cands.length?" is the book move":" looks good"}.`);
  if(!sampler){say(cands.length?`${hintMove.san} follows ${cands.find(c=>c.san===hintMove.san).lines.join(" / ")}.`:`Try ${hintMove.san}. Develop pieces, control the centre, keep your king safe.`);return}
@@ -328,14 +458,25 @@ The recommended move is ${hintMove.san}${cands.length?" (opening book: "+cands.f
  $("bubble").classList.remove("thinking")};
 
 /* ---------- controls ---------- */
-function newGame(){token++;game=new Chess();sel=null;legal=[];hintStage=0;hintMove=null;busy=false;pending=false;clean=true;wrong=new Set();
+function newGame(){token++;game=new Chess();marks.clear();userArrows=[];promo=null;anim=null;sel=null;legal=[];hintStage=0;hintMove=null;busy=false;pending=false;clean=true;wrong=new Set();
  userSide=opening.side;flipped=userSide==="b";
  meme("","Let's go!",userSide==="w"?"🫵":"🛡️",userSide==="w"?`You're White. Play the first move of the ${opening.name}.`:`You're Black. Claude opens, you answer with the ${opening.name}.`);
  say(pick(["Good luck. You'll need it. 😏","I've read every chess book. Probably.","Let's see what you've got.","Prepare to be surprised."]));
  render();opponent()}
-$("newBtn").onclick=newGame;
+$("newBtn").onclick=()=>{sfx("start");newGame()};
+function setMute(m){muted=m;$("muteBtn").textContent=m?"🔇":"🔊";$("muteBtn").setAttribute("aria-pressed",String(m));try{localStorage.setItem("bob-mute",m?"1":"0")}catch(e){}if(!m)sfx("move")}
+$("muteBtn").onclick=()=>setMute(!muted);setMute(muted);
+function setTheme(i){const t=THEMES[i]||THEMES[0];document.documentElement.style.setProperty("--lt",t[1]);document.documentElement.style.setProperty("--dk",t[2]);
+ $("themes").querySelectorAll(".th").forEach((b,j)=>b.setAttribute("aria-pressed",String(j===i)));try{localStorage.setItem("bob-theme",i)}catch(e){}}
+$("themes").innerHTML=THEMES.map((t,i)=>`<button class="th" style="--a:${t[1]};--b:${t[2]}" aria-label="${t[0]} board" title="${t[0]}"></button>`).join("");
+$("themes").querySelectorAll(".th").forEach((b,i)=>b.onclick=()=>{setTheme(i);sfx("move")});
+{let ti=0;try{ti=+localStorage.getItem("bob-theme")||0}catch(e){}setTheme(ti)}
+$("lastArrow").onchange=render;
+document.addEventListener("keydown",e=>{if(e.target.matches("input,select,textarea")||e.ctrlKey||e.metaKey||e.altKey)return;
+ const k=e.key.toLowerCase();if(k==="h")$("hintBtn").click();else if(k==="u"||k==="arrowleft"){if(!$("undoBtn").disabled)$("undoBtn").click()}
+ else if(k==="f")$("flipBtn").click();else if(k==="n")$("newBtn").click();else if(k==="m")$("muteBtn").click();else if(k==="escape"&&promo){promo=null;render()}});
 $("flipBtn").onclick=()=>{flipped=!flipped;render()};
-$("undoBtn").onclick=()=>{if(busy)return;token++;pending=false;hintStage=0;hintMove=null;sel=null;legal=[];
+$("undoBtn").onclick=()=>{if(busy)return;sfx("rewind");token++;promo=null;pending=false;hintStage=0;hintMove=null;sel=null;legal=[];
  game.undo();wrong.delete(hist().length);if(game.turn()!==userSide&&hist().length){game.undo();wrong.delete(hist().length)}
  if(game.turn()!==userSide)opponent();meme("","Rewind","⏪","Time travel is legal here.");render()};
 $("wheels").onchange=render;

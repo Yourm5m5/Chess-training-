@@ -5,6 +5,10 @@ A meme-powered chess opening trainer. Pick an opening, play the moves yourself, 
 - **9 openings, 33 lines**: Italian, Ruy Lopez, Queen's Gambit, London (as White); Sicilian Najdorf, Caro-Kann, French, King's Indian, Stafford Gambit (as Black).
 - **Surprise level slider**: how often the opponent leaves the book.
 - **Claude as opponent**: when opened as a Claude artifact, Claude picks off-book moves and trash-talks. Elsewhere a small local engine fills in.
+- **Real SVG pieces**, six board themes, slide animations, drag-and-drop, promotion picker, captured-pieces tray with material count.
+- **Arrows**: last-move arrow (blue for you, orange for Claude), right-click drag to draw your own arrows and circles.
+- **Sound effects** made live with WebAudio (moves, captures, checks, castling, fanfares, sad trombone), with a mute button.
+- **Keyboard shortcuts**: H hint, U undo, F flip, N new game, M mute.
 - **Hint button**: first press makes the right piece glow, second press shows the move with an arrow and a coach explanation from Claude.
 - **Meme reaction cards**, confetti, XP, a book-move streak with milestones and a best record, a daily streak, and mastered lines.
 - **Training wheels** to show the book move before you play it.
