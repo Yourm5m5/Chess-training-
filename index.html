@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Book or Bust</title>
-<meta name="claude:search" content="A playful chess opening trainer: pick an opening like the Italian, Queen's Gambit, Caro-Kann or Stafford Gambit, play the moves yourself, and Claude answers as a human-like opponent who sometimes goes off-book to surprise you. Meme reaction cards cheer or roast each move, a hint button highlights the book move and explains it, and XP and mastered lines keep score. Like an opening drill tool or chess flashcards with a sense of humour.">
+<meta name="claude:search" content="A playful chess opening trainer with a library of 3,865 named openings sorted by category and family, plus Play, Learn, spaced-repetition Review and timed Speed run modes. Pick an opening like the Italian, Najdorf or Stafford Gambit, play the moves yourself, and Claude answers as a human-like opponent who sometimes goes off-book to surprise you. Meme reaction cards cheer or roast each move, a hint button highlights the book move and explains it, and XP and mastered lines keep score. Like an opening drill tool or chess flashcards with a sense of humour.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bungee&family=Nunito:wght@500;700;900&family=Noto+Sans+Symbols+2&display=swap" rel="stylesheet">
 <style>
@@ -146,11 +146,81 @@ input[type=range]{width:100%;accent-color:var(--blue);height:28px}
  .bubble{order:6;padding:10px 12px;box-shadow:3px 3px 0 var(--shadow);grid-template-columns:36px 1fr;gap:10px}.av{width:36px;height:36px;font-size:16px;border-radius:10px}
  .bubble .say{font-size:15px}
  .stats{order:7}.setup{order:8}.moves{order:9}.kbd{order:10}
+ .bubble{order:7}.stats{order:8}
  .stats strong{font-size:20px}.stats span{font-size:12px}
  .legend{order:20;position:sticky;bottom:0;z-index:20;margin:0 -10px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:var(--bg);border-top:3px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) 52px;gap:6px}
  .legend .btn{padding:4px 2px;min-height:52px;font-size:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;line-height:1.1;box-shadow:2px 2px 0 var(--shadow);border-radius:10px}
  .legend .i{display:block;font-size:18px}.legend .wide{display:none}
  .box{border-width:2.5px}
+}
+/* modes, library, panels */
+header .grow{flex:1}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{min-height:42px;padding:6px 14px;border:3px solid var(--line);border-radius:99px;background:var(--card);font-weight:900;cursor:pointer;white-space:nowrap}
+.tab[aria-selected=true]{background:#141414;color:#ffd84d}
+:root[data-theme=dark] .tab[aria-selected=true]{background:#ffd84d;color:#141414}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tab[aria-selected=true]{background:#ffd84d;color:#141414}}
+.badge{display:inline-block;min-width:20px;padding:0 6px;margin-left:4px;border-radius:99px;background:var(--bad);color:#fff;font-size:12px;line-height:20px;text-align:center}
+.badge:empty{display:none}
+.status small{display:block;font-size:13px;font-weight:800;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.status>div{min-width:0}
+.panel{padding:14px 16px;display:grid;gap:10px}
+.panel h2{font:900 17px/1.2 Nunito,sans-serif;margin:0}
+.opname{font:400 clamp(20px,2.4vw,26px)/1.1 Bungee,sans-serif;margin:0;text-wrap:balance}
+.pgn{font-size:14px;font-weight:700;color:var(--muted);margin:0;overflow-wrap:anywhere}
+.eco{display:inline-block;font:800 12px/18px Nunito,sans-serif;padding:0 6px;border-radius:6px;background:#141414;color:#ffd84d;margin-right:6px;vertical-align:1px}
+.mini{min-height:40px;padding:4px 12px;border:2px solid var(--line);border-radius:10px;background:var(--card);font-weight:900;cursor:pointer;font-size:14px;white-space:nowrap}
+.mini[aria-pressed=true],.mini.on{background:#ffd84d;color:#141414}
+.mini:focus-visible,.tab:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.seg{display:inline-flex;border:2px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;border-radius:0;min-height:38px}
+.kids{display:grid;gap:4px;max-height:300px;overflow:auto}
+.kid{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:8px;align-items:center;text-align:left;padding:6px 8px;border:2px solid var(--line);border-radius:10px;background:var(--card);cursor:pointer;min-height:44px}
+.kid b{font-size:16px}.kid span{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.kid small{color:var(--muted);font-weight:800}
+.kid.next{background:#c9f2d7;color:#0d3d22}
+.big{font:400 clamp(34px,5vw,48px)/1 Bungee,sans-serif}
+.replist{list-style:none;margin:0;padding:0;display:grid;gap:6px;max-height:320px;overflow:auto}
+.replist li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;font-size:14px}
+.replist li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.lvl{letter-spacing:1px;color:var(--good);white-space:nowrap}
+.empty{color:var(--muted);font-size:15px;margin:0}
+.m-play [data-modes]:not([data-modes~=play]),.m-learn [data-modes]:not([data-modes~=learn]),.m-review [data-modes]:not([data-modes~=review]),.m-speed [data-modes]:not([data-modes~=speed]){display:none!important}
+.modal{position:fixed;inset:0;z-index:80;background:rgba(10,10,10,.55);display:grid;place-items:center;padding:16px}
+.modal[hidden]{display:none}
+.sheet{width:min(940px,100%);height:min(88vh,920px);display:flex;flex-direction:column;padding:16px;gap:10px}
+.mhead{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.mhead h2{font:400 clamp(22px,3vw,30px)/1.1 Bungee,sans-serif;margin:0}
+input[type=search]{width:100%;min-height:46px;font-size:16px;padding:8px 12px;border:3px solid var(--line);border-radius:12px;background:var(--card)}
+.cats{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.cats .mini{flex:none}
+.liblist{overflow:auto;flex:1;min-height:0;border-top:3px solid var(--line);padding-top:6px;overscroll-behavior:contain}
+details.fam{border-bottom:2px solid color-mix(in srgb,var(--line) 20%,transparent)}
+details.fam summary{display:flex;justify-content:space-between;gap:10px;padding:12px 6px;font-weight:900;cursor:pointer;list-style:none;min-height:44px}
+details.fam summary::-webkit-details-marker{display:none}
+details.fam summary::before{content:"▸";margin-right:6px;transition:transform .15s}
+details.fam[open] summary::before{transform:rotate(90deg)}
+details.fam summary span:first-of-type{flex:1}
+details.fam summary small{color:var(--muted);font-weight:800}
+.vrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 6px 8px 22px;border-top:1px solid color-mix(in srgb,var(--line) 12%,transparent)}
+.vrow.flat{padding-left:6px}
+.vrow b{font-weight:900}
+.vrow small{display:block;color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vbtns{display:flex;gap:4px}
+.feat{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;padding:4px}
+.fcard{border:3px solid var(--line);border-radius:14px;padding:12px;display:grid;gap:6px;background:var(--card);box-shadow:3px 3px 0 var(--shadow)}
+.fcard h3{margin:0;font:900 17px Nunito,sans-serif}.fcard p{margin:0;font-size:14px;color:var(--muted)}
+.more{margin:10px auto;display:block}
+.lnote{font-size:13px;color:var(--muted);margin:0}
+@media(max-width:600px){
+ header{display:grid;grid-template-columns:1fr auto;align-items:center}
+ header .grow{display:none}
+ .tabs{grid-column:1/-1;order:3;flex-wrap:nowrap;overflow-x:auto;margin:0 -10px;padding:2px 10px 4px}
+ .tab{min-height:38px;padding:4px 12px;font-size:14px}
+ #libBtn{min-height:38px;padding:4px 10px;font-size:14px}
+ .modal{padding:0}.sheet{height:100vh;height:100dvh;width:100%;border-radius:0;border-width:0;box-shadow:none;padding:12px}
+ .panel{order:6}
+ .vrow{padding-left:10px;grid-template-columns:minmax(0,1fr)}.vbtns{justify-content:flex-start}.vbtns .mini{flex:1}
+ .vrow small{white-space:normal}
 }
 /* confetti */
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
@@ -161,10 +231,17 @@ input[type=range]{width:100%;accent-color:var(--blue);height:28px}
 </head>
 <body>
 <div class="wrap">
- <header><h1>Book or Bust</h1><p>Learn chess openings by playing them. Claude plays back, and sometimes it surprises you.</p></header>
+ <header><h1>Book or Bust</h1>
+  <nav class="tabs" role="tablist" aria-label="Training mode">
+   <button class="tab" role="tab" data-mode="play">♟️ Play</button>
+   <button class="tab" role="tab" data-mode="learn">📖 Learn</button>
+   <button class="tab" role="tab" data-mode="review">🧠 Review<span class="badge" id="due"></span></button>
+   <button class="tab" role="tab" data-mode="speed">⏱️ Speed run</button>
+  </nav><span class="grow"></span>
+  <button class="btn" id="libBtn">📚 <span id="libCount">Openings</span></button></header>
  <div class="main">
   <div class="boardcol">
-   <div class="box status"><span id="turn">Your move</span><span id="mode" class="tag book">In book</span></div>
+   <div class="box status"><div><span id="turn">Your move</span><small id="posName">Starting position</small></div><span id="mode" class="tag book">In book</span></div>
    <div class="tray" id="trayTop"></div>
    <div class="bframe"><div class="board" id="board" role="grid" aria-label="Chess board"></div></div>
    <div class="tray" id="trayBot"></div>
@@ -183,24 +260,47 @@ input[type=range]{width:100%;accent-color:var(--blue);height:28px}
     <div><div class="bot" id="memeBot">Then play the first move. I'll be watching.</div>
     <div class="decide"><button class="btn" id="takeBack">Take it back</button><button class="btn" id="playOn">Play it anyway</button></div></div></div>
    <div class="box bubble" id="bubble"><div class="av">C</div><div><b>Claude, your opponent</b><div class="say" id="say">Ready when you are. Choose an opening and let's go.</div><div class="src" id="src">Connecting…</div></div></div>
+   <div class="box panel" data-modes="play" id="opCard"></div>
+   <div class="box panel" data-modes="learn" id="learnPanel">
+    <h2 id="lnName">Explorer</h2>
+    <div class="row"><button class="mini" id="lnStart" aria-label="Back to start">⏮</button><button class="mini" id="lnBack" aria-label="Back one move">◀ Back</button><button class="mini" id="lnFwd" aria-label="Forward one move">Next ▶</button><button class="mini" id="lnTrain">🎯 Train this</button><button class="mini" id="lnStar">★ Review</button></div>
+    <p class="lnote" id="lnNote">Step through the line, or play any move to explore. Book moves from this position:</p>
+    <div class="kids" id="kids"></div>
+   </div>
+   <div class="box panel" data-modes="review" id="reviewPanel"></div>
+   <div class="box panel" data-modes="speed" id="speedPanel">
+    <h2>Speed run: 60 seconds</h2>
+    <p class="empty">Random openings fire at you. Play your side's book moves as fast as you can. +1 per move, +3 per finished line.</p>
+    <div><label class="l" for="spPool">Openings to use</label><select id="spPool"></select></div>
+    <div class="row" style="justify-content:space-between"><div><span class="l">Time</span><span class="big" id="spTime">60</span></div><div><span class="l">Score</span><span class="big" id="spScore">0</span></div><div><span class="l">Best</span><span class="big" id="spBest">0</span></div></div>
+    <button class="btn go" id="spStart">Start speed run</button>
+   </div>
    <div class="box setup">
-    <div><label class="l" for="opSel">Opening to practise</label><select id="opSel"></select></div>
-    <p class="blurb" id="blurb"></p>
-    <div class="chips" id="chips"></div>
-    <div><label class="l" for="chaos">Surprise level: <span id="chaosV"></span></label>
+    <div data-modes="play"><label class="l" for="chaos">Surprise level: <span id="chaosV"></span></label>
      <input type="range" id="chaos" min="0" max="60" step="5" value="15"></div>
     <div><span class="l">Board theme</span><div class="themes" id="themes"></div></div>
     <label class="chk2"><input type="checkbox" id="lastArrow" checked> Arrow for the last move</label>
-    <label class="chk2"><input type="checkbox" id="wheels"> Training wheels: show the book move before I play</label>
+    <label class="chk2" data-modes="play review"><input type="checkbox" id="wheels"> Training wheels: show the book move before I play</label>
    </div>
    <div class="box stats"><div><strong id="xp">0</strong><span>XP</span></div><div id="stBox"><strong id="streak">0</strong><span>Streak</span><small id="best">Best 0</small></div><div><strong id="days">0</strong><span>Day streak</span><small id="daysNote">Play daily</small></div><div><strong id="mastered">0/0</strong><span>Lines mastered</span></div></div>
    <div class="box moves"><h2>Moves</h2><div class="ml" id="ml"><span class="n">No moves yet</span></div>
-    <h2 style="margin-top:12px">Lines in this opening</h2><ul class="lines" id="lines"></ul>
-    <p class="note" style="margin-top:8px">A line counts as mastered when you reach its end without a wrong move. Streaks count book moves in a row; a wrong move or a hint resets them. Longer streaks earn bonus XP.</p></div>
+    <div data-modes="play"><h2 style="margin-top:12px" id="linesH">Lines in this opening</h2><ul class="lines" id="lines"></ul>
+    <p class="note" style="margin-top:8px">A line counts as mastered when you reach its end without a wrong move. Streaks count book moves in a row; a wrong move or a hint resets them. Longer streaks earn bonus XP.</p></div></div>
   </div>
  </div>
 </div>
 <div id="confetti"></div>
+<div class="modal" id="lib" role="dialog" aria-modal="true" aria-labelledby="libT" hidden>
+ <div class="sheet box">
+  <div class="mhead"><h2 id="libT">Opening library</h2><button class="btn" id="libClose">Close</button></div>
+  <input type="search" id="q" placeholder="Search by name or ECO code, e.g. Najdorf, Fried Liver, B90" autocomplete="off">
+  <div class="cats" id="cats"></div>
+  <div class="row"><div class="seg" id="sides"><button class="mini" data-side="">Both sides</button><button class="mini" data-side="w">For White</button><button class="mini" data-side="b">For Black</button></div>
+   <button class="mini" id="gambitsOnly" aria-pressed="false">Gambits only</button><span class="lnote" id="libInfo"></span></div>
+  <div class="liblist" id="libList"></div>
+  <p class="lnote">Opening names and moves: Lichess chess-openings database (CC0). Featured courses add hand-picked surprise lines.</p>
+ </div>
+</div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
  <linearGradient id="gw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#f6f0e2"/><stop offset="1" stop-color="#d8ccb0"/></linearGradient>
  <linearGradient id="gb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6b6b78"/><stop offset=".5" stop-color="#2e2e36"/><stop offset="1" stop-color="#0f0f13"/></linearGradient>
@@ -230,6 +330,7 @@ input[type=range]{width:100%;accent-color:var(--blue);height:28px}
 </defs></svg>
 <script src="chess.js"></script>
 <script src="openings.js"></script>
+<script src="eco.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -260,7 +361,7 @@ const SFX={
  rewind:()=>tone(900,.25,{type:"triangle",vol:.08,to:250}),
  start:()=>[659,784,1047].forEach((f,i)=>tone(f,.12,{type:"triangle",vol:.09,at:i*.08}))};
 const BUZZ={move:8,capture:[12,30,12],check:[15,40,15],bad:[40,60,40],milestone:[10,30,10,30,30],fanfare:[20,40,20,40,60],wild:[25,25,25]};
-const sfx=k=>{try{SFX[k]&&SFX[k]()}catch(e){}try{if(!muted&&BUZZ[k]&&navigator.vibrate)navigator.vibrate(BUZZ[k])}catch(e){}};
+const sfx=k=>{try{SFX[k]&&SFX[k]()}catch(e){}try{if(!muted&&BUZZ[k]&&navigator.vibrate&&(!navigator.userActivation||navigator.userActivation.hasBeenActive))navigator.vibrate(BUZZ[k])}catch(e){}};
 ["touchend","click","keydown"].forEach(ev=>document.addEventListener(ev,function un(){const a=ac();if(a){try{const b=a.createBuffer(1,1,22050),s=a.createBufferSource();s.buffer=b;s.connect(a.destination);s.start(0)}catch(e){}}document.removeEventListener(ev,un,true)},true));
 function moveSound(mv){if(game.in_check())sfx("check");if(mv.flags.includes("k")||mv.flags.includes("q"))sfx("castle");else if(mv.captured)sfx("capture");else sfx("move")}
 const VAL={p:100,n:320,b:330,r:500,q:900,k:0};
@@ -269,9 +370,39 @@ const MEMES={
  bad:[["🤡","Bro thought","That's not the book move."],["💀","Instant regret","Theory says otherwise."],["🔥","This is fine","Everything is fine. It's not the book move."],["🫠","Skill issue?","Close, but the book wants something else."],["🙈","Nope","Theory has left the chat."]],
  wild:[["🌶️","Plot twist!","Claude went off-book. Real opponents do that."],["🎲","Chaos mode","No theory here. Time to think for yourself."],["🦆","Unexpected","Not in the book. Punish it if you can!"]],
  opp:[["📚","Claude knows theory too","Book reply. Your turn."],["🤓","Actually…","That's the textbook answer. Keep going."],["♟️","Respectable","Claude stays in the book."]]};
-let anim=null,drag=null,marks=new Set(),userArrows=[],rdown=null,promo=null,opening,line=0,game=new Chess(),flipped=false,sel=null,legal=[],hintStage=0,hintMove=null,
- busy=false,pending=false,clean=true,token=0,sampler=null,wrong=new Set(),userSide="w";
-let store={xp:0,streak:0,best:0,days:0,lastDay:"",mastered:{}};
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const pgn=(m,from=0)=>m.map((s,i)=>(i%2===0?(i/2+1)+".":(i===from?(Math.floor(i/2)+1)+"...":""))+s).join(" ");
+
+/* ---------- opening database: 3,865 named openings ---------- */
+const CATS=[["featured","⭐ Featured courses"],["rep","🧠 My repertoire"],["open","Open games (1.e4 e5)"],["semi","Semi-open (1.e4 other)"],["closed","Closed games (1.d4 d5)"],["indian","Indian defences (1.d4 Nf6)"],["d4o","Other 1.d4"],["english","English (1.c4)"],["reti","Réti & 1.Nf3"],["flank","Flank & unusual"],["all","All openings"]];
+const catOf=m=>m[0]==="e4"?(m[1]==="e5"?"open":"semi"):m[0]==="d4"?(m[1]==="d5"?"closed":m[1]==="Nf6"?"indian":"d4o"):m[0]==="c4"?"english":m[0]==="Nf3"?"reti":"flank";
+const DB=ECO.map(([eco,name,mv])=>{const m=mv.split(" "),ci=name.indexOf(":");
+ return {eco,name,key:mv,m,fam:ci<0?name:name.slice(0,ci),v:ci<0?"":name.slice(ci+1).trim(),cat:catOf(m),side:m.length%2?"w":"b",gambit:/gambit/i.test(name)}});
+const BYKEY=new Map(DB.map(e=>[e.key,e]));
+const TREE=new Map();/* position (moves joined) -> Map(next SAN -> number of named lines through it) */
+for(const e of DB)for(let i=0;i<e.m.length;i++){const k=e.m.slice(0,i).join(" ");let n=TREE.get(k);if(!n)TREE.set(k,n=new Map());n.set(e.m[i],(n.get(e.m[i])||0)+1)}
+function nameAt(h){for(let i=h.length;i>0;i--){const e=BYKEY.get(h.slice(0,i).join(" "));if(e)return e}return null}
+const short=n=>n.length>58?n.slice(0,56)+"…":n;
+
+function fromCourse(o,side){return {id:"c:"+o.id,kind:"course",name:o.name,eco:"",side:side||o.side,blurb:o.blurb,level:o.level,
+ lines:o.lines.map(l=>({name:l.name,m:l.moves.split(" ")}))}}
+function fromDB(e,side,strict){side=side||e.side;const M=e.m,lines=[{name:e.name,m:M}];
+ if(!strict){const desc=[],alt=[];
+  for(const x of DB){if(x===e)continue;let k=0;while(k<x.m.length&&k<M.length&&x.m[k]===M[k])k++;
+   if(k===M.length&&x.m.length>M.length)desc.push(x);
+   else if(k<M.length&&k<x.m.length&&k>=2&&(k%2===0?"w":"b")!==side&&x.m.length<=k+6)alt.push(x)}
+  desc.sort((a,b)=>a.m.length-b.m.length);alt.sort((a,b)=>a.m.length-b.m.length);
+  for(const x of desc.slice(0,400).concat(alt.slice(0,200)))lines.push({name:x.name,m:x.m})}
+ return {id:"e:"+e.key,kind:"db",name:e.name,eco:e.eco,side,blurb:"",entry:e,lines}}
+function fromRep(r){const e=BYKEY.get(r.key);return {id:"r:"+r.key,kind:"rep",name:r.name,eco:e?e.eco:"",side:r.side,lines:[{name:r.name,m:r.key.split(" ")}],entry:e}}
+
+/* ---------- state ---------- */
+let anim=null,drag=null,marks=new Set(),userArrows=[],rdown=null,promo=null,opening,game=new Chess(),flipped=false,sel=null,legal=[],hintStage=0,hintMove=null,
+ busy=false,pending=false,clean=true,token=0,sampler=null,wrong=new Set(),userSide="w",mode="play",doneKeys=new Set(),
+ redo=[],learnLine=null,queue=[],curRep=null,speed={on:false,end:0,score:0,timer:0},failed=false;
+let store={xp:0,streak:0,best:0,days:0,lastDay:"",mastered:{},rep:{},speedBest:0};
 try{store=Object.assign(store,JSON.parse(localStorage.getItem("bob-store")||"{}"))}catch(e){}
 const save=()=>{try{localStorage.setItem("bob-store",JSON.stringify(store))}catch(e){}};
 const dayStr=d=>d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
@@ -279,12 +410,17 @@ function bumpDay(){const t=dayStr(new Date()),y=new Date();y.setDate(y.getDate()
  if(store.lastDay===t)return false;store.days=store.lastDay===dayStr(y)?store.days+1:1;store.lastDay=t;return true}
 const MILESTONES={3:["🔥","On fire!","3 book moves in a row."],5:["🔥🔥","Heating up","5 in a row. Theory machine."],10:["🚀","Unstoppable","10 in a row! Opening prep goes brrr."],20:["🌋","Volcanic","20 in a row. Are you a grandmaster?"],30:["🧙","Theory wizard","30 in a row. Legendary."],50:["🏆","Hall of fame","50 in a row. Absolutely cracked."]};
 function lose(){if(store.streak>=3)setTimeout(()=>say(`Streak of ${store.streak} snapped! 💔 Best ever: ${store.best}.`),50);store.streak=0}
-const pick=a=>a[Math.floor(Math.random()*a.length)];
 const hist=()=>game.history();
-const L=()=>opening.lines.map(l=>({name:l.name,m:l.moves.split(" ")}));
+const strict=()=>mode==="review"||mode==="speed";
+const mover=()=>mode==="learn"?game.turn():userSide;
+const isPre=(h,m)=>h.length<=m.length&&h.every((s,i)=>m[i]===s);
 
-function bookNext(h){const out=[];L().forEach((l,i)=>{if(l.m.length>h.length&&h.every((s,j)=>l.m[j]===s)){const san=l.m[h.length];const f=out.find(o=>o.san===san);if(f)f.lines.push(l.name);else out.push({san,main:i===0,lines:[l.name]})}});return out}
-function fullLine(h){return L().find(l=>l.m.length===h.length&&h.every((s,j)=>l.m[j]===s))}
+/* book moves from position h: [{san, n (lines through it), main, name}] */
+function bookNext(h){const out=new Map(),main=opening.lines[0].m;
+ for(const l of opening.lines){if(l.m.length>h.length&&isPre(h,l.m)){const san=l.m[h.length];const o=out.get(san);if(o)o.n++;else out.set(san,{san,n:1,name:l.name})}}
+ const onMain=h.length<main.length&&isPre(h,main);
+ return [...out.values()].map(o=>(o.main=onMain&&o.san===main[h.length],o)).sort((a,b)=>b.main-a.main||b.n-a.n)}
+function weighted(c){const tot=c.reduce((a,x)=>a+x.n,0);let r=Math.random()*tot;for(const x of c){if((r-=x.n)<=0)return x}return c[0]}
 
 /* ---------- rendering ---------- */
 function sqName(c,r){const f=flipped?7-c:c,rk=flipped?r+1:8-r;return "abcdefgh"[f]+rk}
@@ -292,21 +428,22 @@ function center(sq){const f=sq.charCodeAt(0)-97,rk=+sq[1];const c=flipped?7-f:f,
 function arrow(from,to,color,op){const[a,b]=center(from),[c,d]=center(to);const dx=c-a,dy=d-b,len=Math.hypot(dx,dy),ux=dx/len,uy=dy/len;const ex=c-ux*.3,ey=d-uy*.3;
  return `<line x1="${a}" y1="${b}" x2="${ex}" y2="${ey}" stroke="${color}" stroke-width=".16" stroke-linecap="round" opacity="${op}"/><polygon points="${c},${d} ${ex-uy*.25},${ey+ux*.25} ${ex+uy*.25},${ey-ux*.25}" fill="${color}" opacity="${op}"/>`}
 function render(){
- const b=$("board"),last=game.history({verbose:true}).slice(-1)[0],chk=game.in_check()?findKing(game.turn()):null;
+ const b=$("board"),last=game.history({verbose:true}).slice(-1)[0],chk=game.in_check()?findKing(game.turn()):null,mv=mover();
  let h="";
  for(let r=0;r<8;r++)for(let c=0;c<8;c++){const s=sqName(c,r),p=game.get(s),dark=(r+c)%2===1;
   const cls=["sq",dark?"d":"",last&&(last.from===s||last.to===s)?"last":"",sel===s?"sel":"",chk===s?"chk":"",hintStage&&hintMove&&(hintMove.from===s||(hintStage>1&&hintMove.to===s))?"hint":""].join(" ");
   const tgt=legal.find(m=>m.to===s);
-  h+=`<button class="${cls}${p&&p.color===userSide?" own":""}${marks.has(s)?" mark":""}${drag&&drag.from===s?" lift":""}" data-s="${s}" aria-label="${s}${p?" "+(p.color==="w"?"white ":"black ")+NAME[p.type]:""}">`+
+  h+=`<button class="${cls}${p&&p.color===mv?" own":""}${marks.has(s)?" mark":""}${drag&&drag.from===s?" lift":""}" data-s="${s}" aria-label="${s}${p?" "+(p.color==="w"?"white ":"black ")+NAME[p.type]:""}">`+
    (c===0?`<span class="co r">${s[1]}</span>`:"")+(r===7?`<span class="co f">${s[0]}</span>`:"")+
    (tgt?(p?'<span class="ring"></span>':'<span class="dot"></span>'):"")+
    (p?PIECE(p.type,p.color):"")+"</button>"}
  let ar="";
- if(last&&$("lastArrow").checked)ar+=arrow(last.from,last.to,last.color===userSide?"#2d6cff":"#ff7a1a",.6);
+ if(last&&$("lastArrow").checked)ar+=arrow(last.from,last.to,mode==="learn"?"#ff7a1a":last.color===userSide?"#2d6cff":"#ff7a1a",.6);
  userArrows.forEach(([f,t])=>ar+=arrow(f,t,"#1f9d55",.8));
  if(hintStage>1&&hintMove)ar+=arrow(hintMove.from,hintMove.to,"#2d6cff",.85);
- else if($("wheels").checked&&game.turn()===userSide&&!pending){const n=bookNext(hist());n.forEach(x=>{const m=sanToMove(x.san);if(m)ar+=arrow(m.from,m.to,"#1f9d55",x.main?.7:.4)})}
- b.innerHTML=h+`<svg id="arrows" viewBox="0 0 8 8">${ar}</svg>`+(promo?`<div class="promo"><div>${"qrbn".split("").map(t=>`<button data-promo="${t}" aria-label="Promote to ${NAME[t]}">${PIECE(t,userSide)}</button>`).join("")}</div></div>`:"");
+ else if(mode==="learn"&&redo.length){const m=sanToMove(redo[redo.length-1]);if(m)ar+=arrow(m.from,m.to,"#1f9d55",.75)}
+ else if($("wheels").checked&&(mode==="play"||mode==="review")&&game.turn()===userSide&&!pending){bookNext(hist()).slice(0,4).forEach(x=>{const m=sanToMove(x.san);if(m)ar+=arrow(m.from,m.to,"#1f9d55",x.main?.75:.4)})}
+ b.innerHTML=h+`<svg id="arrows" viewBox="0 0 8 8">${ar}</svg>`+(promo?`<div class="promo"><div>${"qrbn".split("").map(t=>`<button data-promo="${t}" aria-label="Promote to ${NAME[t]}">${PIECE(t,mv)}</button>`).join("")}</div></div>`:"");
  if(anim){const slide=(f,t)=>{const el=b.querySelector(`.sq[data-s="${t}"] .pc`);if(!el)return;const[a1,b1]=center(f),[a2,b2]=center(t);
    el.style.transition="none";el.style.transform=`translate(${(a1-a2)*108.7}%,${(b1-b2)*108.7}%)`;el.getBoundingClientRect();
    el.style.transition="transform .2s cubic-bezier(.2,.8,.3,1)";el.style.transform=""};
@@ -314,45 +451,61 @@ function render(){
  renderTrays();renderSide()}
 function renderTrays(){const cnt={w:{},b:{}},init={p:8,n:2,b:2,r:2,q:1};
  for(const f of "abcdefgh")for(let r=1;r<=8;r++){const p=game.get(f+r);if(p)cnt[p.color][p.type]=(cnt[p.color][p.type]||0)+1}
- const tray=(col)=>{/* pieces of the other colour that `col` has captured */const o=col==="w"?"b":"w";let h="",mat=0;
+ const tray=(col)=>{const o=col==="w"?"b":"w";let h="",mat=0;
   for(const t of "qrbnp"){const lost=Math.max(0,init[t]-(cnt[o][t]||0));for(let i=0;i<lost;i++)h+=PIECE(t,o,"")}
   for(const t of "qrbnp"){mat+=(VAL[t]/100|0)*((cnt[col][t]||0)-(cnt[o][t]||0))}
   return {h,mat:Math.round(mat)}};
- const me=tray(userSide),them=tray(userSide==="w"?"b":"w");
- $("trayTop").classList.toggle("none",!them.h);$("trayBot").classList.toggle("none",!me.h);
- $("trayTop").innerHTML=`<span class="who">Claude</span>${them.h}${them.mat>0?`<b>+${them.mat}</b>`:""}`;
- $("trayBot").innerHTML=`<span class="who">You</span>${me.h}${me.mat>0?`<b>+${me.mat}</b>`:""}`}
+ const bot=flipped?"b":"w",top=bot==="w"?"b":"w",lab=c=>mode==="learn"?(c==="w"?"White":"Black"):(c===userSide?"You":"Claude");
+ const T=tray(top),Bt=tray(bot);
+ $("trayTop").classList.toggle("none",!T.h);$("trayBot").classList.toggle("none",!Bt.h);
+ $("trayTop").innerHTML=`<span class="who">${lab(top)}</span>${T.h}${T.mat>0?`<b>+${T.mat}</b>`:""}`;
+ $("trayBot").innerHTML=`<span class="who">${lab(bot)}</span>${Bt.h}${Bt.mat>0?`<b>+${Bt.mat}</b>`:""}`}
 function findKing(col){for(const f of "abcdefgh")for(let r=1;r<=8;r++){const p=game.get(f+r);if(p&&p.type==="k"&&p.color===col)return f+r}}
 function sanToMove(san){return game.moves({verbose:true}).find(m=>m.san===san)}
+const dueList=()=>Object.values(store.rep).filter(r=>r.due<=Date.now());
 function renderSide(){
- const h=hist(),inBook=bookNext(h).length>0,over=game.game_over();
- $("mode").className="tag "+(over?"over":inBook?"book":"free");
- $("mode").textContent=over?"Game over":inBook?"In book":"Off book, free play";
- $("turn").textContent=over?(game.in_checkmate()?(game.turn()===userSide?"Checkmated. Claude wins":"Checkmate! You win"):"Draw"):
-  busy?"Claude is thinking…":pending?"Your call: take it back?":game.turn()===userSide?"Your move ("+(userSide==="w"?"White":"Black")+")":"Claude to move";
- let ml="";h.forEach((s,i)=>{if(i%2===0)ml+=`<span class="n">${i/2+1}.</span>`;ml+=`<span class="${wrong.has(i)?"x":""}">${s}</span>`});
+ const h=hist(),over=game.game_over(),nm=nameAt(h);
+ $("posName").textContent=nm?nm.eco+" · "+nm.name:"Starting position";
+ const col=userSide==="w"?"White":"Black";
+ if(mode==="learn"){const kids=TREE.get(h.join(" "));
+  $("mode").className="tag "+(kids?"book":"free");$("mode").textContent=kids?"In the database":"Off the map";
+  $("turn").textContent=(game.turn()==="w"?"White":"Black")+" to move"}
+ else{const inBook=bookNext(h).length>0;
+  $("mode").className="tag "+(over?"over":inBook?"book":"free");
+  $("mode").textContent=mode==="speed"&&speed.on?`⏱️ ${Math.max(0,Math.ceil((speed.end-Date.now())/1000))}s · ${speed.score} pts`:over?"Game over":inBook?"In book":"Off book, free play";
+  $("turn").textContent=over?(game.in_checkmate()?(game.turn()===userSide?"Checkmated. Claude wins":"Checkmate! You win"):"Draw"):
+   busy?"Claude is thinking…":pending?"Your call: take it back?":game.turn()===userSide?"Your move ("+col+")":"Claude to move"}
+ let ml="";h.forEach((s,i)=>{if(i%2===0)ml+=`<span class="n">${i/2+1}.</span>`;ml+=`<span class="${wrong.has(i)?"x":""}">${esc(s)}</span>`});
  $("ml").innerHTML=ml||'<span class="n">No moves yet</span>';$("ml").scrollTop=1e5;
  const done=store.mastered[opening.id]||[];
- $("lines").innerHTML=L().map(l=>{const live=h.every((s,j)=>j>=l.m.length||l.m[j]===s)&&h.length<=l.m.length;
-  return `<li class="${h.length?(live?"live":"dead"):""}"><span>${done.includes(l.name)?"✅ ":""}${l.name}</span><span class="m">${Math.ceil(l.m.length/2)} moves</span></li>`}).join("");
+ if(mode==="play"){
+  if(opening.lines.length<=8){$("linesH").textContent="Lines in this opening";
+   $("lines").innerHTML=opening.lines.map(l=>{const live=isPre(h,l.m)||isPre(l.m,h)&&h.length<=l.m.length;
+    return `<li class="${h.length?(isPre(h,l.m)?"live":"dead"):""}"><span>${done.includes(l.name)?"✅ ":""}${esc(l.name)}</span><span class="m">${Math.ceil(l.m.length/2)} moves</span></li>`}).join("")}
+  else{$("linesH").textContent="Book moves from here";const c=bookNext(h);
+   $("lines").innerHTML=c.length?c.slice(0,8).map(x=>`<li class="live"><span>${esc(x.san)} · ${esc(short(nameAt([...h,x.san])?.name||x.name))}</span><span class="m">${x.main?"main line":x.n+" lines"}</span></li>`).join(""):'<li><span>Out of the book. Free play!</span></li>'}}
  $("xp").textContent=store.xp;$("streak").textContent=(store.streak>=3?"🔥":"")+store.streak;$("stBox").className=store.streak>=3?"hot":"";$("best").textContent="Best "+store.best;
  {const t=dayStr(new Date()),y=new Date();y.setDate(y.getDate()-1);const alive=store.lastDay===t||store.lastDay===dayStr(y);
-  $("days").textContent=alive?store.days:0;$("daysNote").textContent=store.lastDay===t?"Done today ✓":alive?"Play to keep it":"Play daily"}$("mastered").textContent=done.length+"/"+opening.lines.length;
- $("undoBtn").disabled=busy||h.length===0;$("hintBtn").disabled=busy||pending||over||game.turn()!==userSide}
+  $("days").textContent=alive?store.days:0;$("daysNote").textContent=store.lastDay===t?"Done today ✓":alive?"Play to keep it":"Play daily"}
+ const mc=Object.values(store.mastered).reduce((a,x)=>a+x.length,0);$("mastered").textContent=mc;
+ $("due").textContent=dueList().length||"";
+ $("undoBtn").disabled=busy||h.length===0||strict();
+ $("hintBtn").disabled=mode!=="learn"&&(busy||pending||over||game.turn()!==userSide);
+ if(mode==="learn")renderLearn()}
 function meme(kind,top,face,bot,ask){const m=$("meme");m.className="box meme "+(kind||"")+(ask?" ask":"");$("memeTop").textContent=top;$("memeFace").textContent=face;$("memeBot").textContent=bot;void m.offsetWidth;m.classList.add("pop");
- if(matchMedia("(max-width:600px)").matches){const rc=m.getBoundingClientRect(),bar=$("muteBtn").closest(".legend").getBoundingClientRect();if(rc.bottom>bar.top||rc.top<0)setTimeout(()=>m.scrollIntoView({block:"nearest",behavior:"smooth"}),60)}}
+ if(matchMedia("(max-width:600px)").matches&&navigator.userActivation&&navigator.userActivation.hasBeenActive){const rc=m.getBoundingClientRect(),bar=$("muteBtn").closest(".legend").getBoundingClientRect();if(rc.bottom>bar.top||rc.top<0)setTimeout(()=>m.scrollIntoView({block:"nearest",behavior:"smooth"}),60)}}
 function memeFrom(kind,extra){const[f,t,b]=pick(MEMES[kind]);meme(kind==="opp"?"":kind,t,f,extra||b)}
 function say(text,src){$("say").textContent=text;if(src)$("src").textContent=src}
 function confetti(){const c=$("confetti");c.innerHTML=Array.from({length:70},()=>`<i style="left:${Math.random()*100}%;background:${pick(["#ffd84d","#2d6cff","#e07a5f","#1f9d55","#fff"])};animation-delay:${Math.random()*.6}s;animation-duration:${1.4+Math.random()}s"></i>`).join("");setTimeout(()=>c.innerHTML="",3000)}
 
 /* ---------- user input ---------- */
-const locked=()=>busy||pending||promo||game.game_over()||game.turn()!==userSide;
+const locked=()=>busy||pending||promo||(mode!=="learn"&&(game.game_over()||game.turn()!==userSide));
 function tryTo(s,noAnim){const ms=legal.filter(m=>m.to===s);if(!ms.length)return false;
  if(ms[0].promotion){promo={from:ms[0].from,to:s};render();return true}
  userMove(ms[0],null,noAnim);return true}
 function pickSq(s){const p=game.get(s);
  if(sel&&tryTo(s))return;
- if(p&&p.color===userSide&&sel!==s){sel=s;legal=game.moves({square:s,verbose:true})}else{sel=null;legal=[]}render()}
+ if(p&&p.color===mover()&&sel!==s){sel=s;legal=game.moves({square:s,verbose:true})}else{sel=null;legal=[]}render()}
 const B=$("board");
 B.addEventListener("contextmenu",e=>e.preventDefault());
 B.addEventListener("pointerdown",e=>{const t=e.target.closest(".sq"),pb=e.target.closest("[data-promo]");
@@ -365,7 +518,7 @@ B.addEventListener("pointerdown",e=>{const t=e.target.closest(".sq"),pb=e.target
  if(locked()){render();return}
  const p=game.get(s);
  if(sel&&legal.some(m=>m.to===s)){tryTo(s);return}
- if(p&&p.color===userSide){const again=sel===s;sel=s;legal=game.moves({square:s,verbose:true});
+ if(p&&p.color===mover()){const again=sel===s;sel=s;legal=game.moves({square:s,verbose:true});
   const r=t.getBoundingClientRect(),g=document.createElement("div");g.className="ghost";g.style.width=r.width+"px";g.style.height=r.height+"px";
   g.innerHTML=PIECE(p.type,p.color).replace('class="pc','style="position:absolute;inset:0;width:100%;height:100%" class="');
   drag={from:s,g,x:e.clientX,y:e.clientY,moved:false,again};try{B.setPointerCapture(e.pointerId)}catch(_){}
@@ -383,34 +536,45 @@ B.addEventListener("pointerup",e=>{
  if(d.again){sel=null;legal=[];render()}});
 B.addEventListener("pointercancel",()=>{if(drag){drag.g.remove();drag=null;render()}});
 B.addEventListener("click",e=>{if(e.detail!==0)return;/* keyboard activation */const t=e.target.closest(".sq");if(!t||locked())return;pickSq(t.dataset.s)});
+
+function goodMove(mv){store.streak++;store.xp+=10+Math.min(store.streak,20);const rec=store.streak>store.best&&store.best>0;if(store.streak>store.best)store.best=store.streak;
+ const newDay=bumpDay();save();
+ if(mode==="speed"){speed.score++;sfx("good");return}
+ const ms=MILESTONES[store.streak];sfx(ms?"milestone":"good");
+ if(ms)meme("good",ms[1],ms[0],ms[2]+(rec?" New personal best!":""));
+ else if(newDay&&store.days>1)meme("good",store.days+"-day streak!","📅","You came back. Consistency is the real cheat code.");
+ else memeFrom("good",mv.captured?"Book move and a free snack. Om nom.":undefined)}
 function userMove(m,promoType,noAnim){
- const before=bookNext(hist());sel=null;legal=[];hintStage=0;hintMove=null;promo=null;
+ const h0=hist(),before=mode==="learn"?[]:bookNext(h0);sel=null;legal=[];hintStage=0;hintMove=null;promo=null;
  const mv=game.move({from:m.from,to:m.to,promotion:promoType||"q"});if(!mv)return render();
  if(!noAnim)anim=mv;moveSound(mv);
+ if(mode==="learn")return learnMoved(mv);
  if(before.length){
-  if(before.some(b=>b.san===mv.san)){store.streak++;store.xp+=10+Math.min(store.streak,20);const rec=store.streak>store.best&&store.best>0;if(store.streak>store.best)store.best=store.streak;
-   const newDay=bumpDay();save();
-   if(!checkComplete()){const ms=MILESTONES[store.streak];
-    sfx(ms?"milestone":"good");
-    if(ms)meme("good",ms[1],ms[0],ms[2]+(rec?" New personal best!":""));
-    else if(newDay&&store.days>1)meme("good",store.days+"-day streak!","📅","You came back. Consistency is the real cheat code.");
-    else memeFrom("good",mv.captured?"Book move and a free snack. Om nom.":undefined)}
-   render();return opponent()}
-  wrong.add(hist().length-1);clean=false;lose();save();pending=true;
-  const exp=before.map(b=>b.san).join(" or ");sfx("bad");
-  meme("bad",pick(MEMES.bad)[1],pick(MEMES.bad)[0],`The book plays ${exp} here. Take it back, or play on and see what happens.`,true);
+  if(before.some(b=>b.san===mv.san)){goodMove(mv);if(!checkComplete())render();else render();return opponent()}
+  wrong.add(hist().length-1);clean=false;failed=true;lose();save();sfx("bad");
+  const exp=before.filter(b=>b.main).concat(before.filter(b=>!b.main)).map(b=>b.san);
+  if(strict()){busy=true;const my=token;
+   meme("bad",pick(MEMES.bad)[1],pick(MEMES.bad)[0],`The book move is ${exp[0]}. Watch the arrow, then play it.`);render();
+   setTimeout(()=>{if(my!==token)return;game.undo();wrong.delete(hist().length);busy=false;hintMove=sanToMove(exp[0]);hintStage=2;render()},850);return}
+  pending=true;
+  meme("bad",pick(MEMES.bad)[1],pick(MEMES.bad)[0],`The book plays ${exp.join(" or ")} here. Take it back, or play on and see what happens.`,true);
   render();return}
- if(mv.captured)meme("good","Om nom nom","🍽️","You grabbed a "+({p:"pawn",n:"knight",b:"bishop",r:"rook",q:"queen"})[mv.captured]+".");
+ if(mv.captured)meme("good","Om nom nom","🍽️","You grabbed a "+NAME[mv.captured]+".");
  else if(game.in_check())meme("good","Check!","👀","Claude's king is feeling the heat.");
  render();if(!endCheck())opponent()}
 $("takeBack").onclick=()=>{sfx("rewind");game.undo();wrong.delete(hist().length);pending=false;meme("","Try again","🔁","You've got this. Hit Hint if you're stuck.");render()};
 $("playOn").onclick=()=>{sfx("wild");pending=false;meme("wild","Freestyle mode","🎸","Off the book. Every move from here is yours.");render();if(!endCheck())opponent()};
 
 function checkComplete(){
- const h=hist(),fl=fullLine(h);if(!fl||bookNext(h).length)return false;
+ const h=hist(),key=h.join(" "),fl=opening.lines.find(l=>l.m.length===h.length&&isPre(h,l.m));
+ if(!fl||doneKeys.has(key))return false;
+ const more=bookNext(h).length>0;if(fl!==opening.lines[0]&&more)return false;
+ doneKeys.add(key);
+ if(mode==="review"){gradeRep(!failed);return true}
+ if(mode==="speed"){speed.score+=3;sfx("milestone");meme("good","Line done! +3","⚡",short(fl.name));setTimeout(()=>{if(speed.on)nextSpeed()},450);return true}
  store.xp+=50;const arr=store.mastered[opening.id]=store.mastered[opening.id]||[];
  if(clean&&!arr.includes(fl.name))arr.push(fl.name);save();confetti();sfx("fanfare");
- meme("good","Opening complete!","🎉",`You know the ${fl.name}${clean?" (mastered!)":""}. Keep playing against Claude, or start a new game.`);
+ meme("good","Opening complete!","🎉",`You know the ${short(fl.name)}${clean?" (mastered!)":""}. ${more?"The book goes deeper: keep going!":"Keep playing against Claude, or start a new game."}`);
  return true}
 function endCheck(){if(!game.game_over())return false;
  if(game.in_checkmate()){if(game.turn()===userSide){meme("bad","Got mated","😭","Claude wins this one. Rematch?");sfx("lose");say("GG! Hit New game for a rematch.")}
@@ -420,26 +584,30 @@ function endCheck(){if(!game.game_over())return false;
 
 /* ---------- opponent ---------- */
 async function opponent(){
- if(game.game_over()||game.turn()===userSide)return;
- const my=++token,cands=bookNext(hist()),chaos=+$("chaos").value/100;
+ if(mode==="learn"||game.game_over()||game.turn()===userSide)return;
+ const my=++token,h=hist(),cands=bookNext(h),st=strict(),chaos=st?0:+$("chaos").value/100;
+ if(st&&!cands.length)return;
  busy=true;render();
- await new Promise(r=>setTimeout(r,450+Math.random()*450));if(my!==token)return;
- let san=null,quip="",wild=false;
- if(cands.length&&Math.random()>=chaos){
-  const w=cands.map(c=>c.main?3:1),tot=w.reduce((a,b)=>a+b,0);let x=Math.random()*tot,i=0;while((x-=w[i])>0)i++;
-  san=cands[i].san;quip=`${san}. ${cands[i].lines.length>1?"Main-line stuff.":"That's the "+cands[i].lines[0]+"."}`}
- else{wild=cands.length>0;
-  const r=await claudeMove(cands.map(c=>c.san));if(my!==token)return;san=r.san;quip=r.quip}
+ await sleep(st?(mode==="speed"?220:380):450+Math.random()*450);if(my!==token)return;
+ const main=cands.find(c=>c.main),others=cands.filter(c=>!c.main),r=Math.random();
+ let san=null,quip="",wild=false,side=false;
+ if(!cands.length||(!st&&r<chaos*.35)){wild=cands.length>0;const x=await claudeMove(cands.map(c=>c.san));if(my!==token)return;san=x.san;quip=x.quip}
+ else if(main&&!st&&others.length&&r<chaos){const x=weighted(others);san=x.san;side=true}
+ else if(main)san=main.san;
+ else san=weighted(cands).san;
  busy=false;
  const mv=game.move(san);if(!mv){render();return}
- anim=mv;moveSound(mv);if(wild)setTimeout(()=>sfx("wild"),150);
+ anim=mv;moveSound(mv);if(wild||side)setTimeout(()=>sfx("wild"),150);
+ const nm=nameAt(hist());
+ if(!quip)quip=side?`Didn't expect ${san}, did you? Welcome to the ${short(nm?nm.name:"sideline")}.`:`${san}.${nm&&nm.key===hist().join(" ")?" That's the "+short(nm.name)+".":""}`;
  if(endCheck())return;
- if(!checkComplete()){
+ if(!checkComplete()&&mode==="play"){
   if(wild)memeFrom("wild");
+  else if(side)meme("wild","Sideline incoming!","🌶️",`Claude switched to the ${short(nm?nm.name:"sideline")}. Still book, new theory!`);
   else if(cands.length)memeFrom("opp",`Claude played ${san}. Your move.`);
-  else if(mv.captured)meme("bad","Yoink","🫳",`Claude took your ${({p:"pawn",n:"knight",b:"bishop",r:"rook",q:"queen"})[mv.captured]}.`);
-  else if(game.in_check())meme("bad","Check!","😬","Protect the king!");}
- say(quip||`I play ${san}.`);render()}
+  else if(mv.captured)meme("bad","Yoink","🫳",`Claude took your ${NAME[mv.captured]}.`);
+  else if(game.in_check())meme("bad","Check!","😬","Protect the king!")}
+ if(mode==="play")say(quip);render()}
 
 const ctx=()=>{const h=hist();let s="";h.forEach((m,i)=>s+=(i%2?"":(i/2+1)+". ")+m+" ");return s.trim()||"(start)"};
 async function claudeMove(avoid){
@@ -475,28 +643,178 @@ function engineMove(pool,noise){const max=game.turn()==="w";let best=null,bv=-In
   else if(early){if((d.piece==="n"||d.piece==="b")&&home)bias+=18;if(d.piece==="r"||d.piece==="k")bias-=35;if(d.piece==="q")bias-=12}
   game.move(m);let v=search(game,2,-Infinity,Infinity);game.undo();v=(max?v:-v)+bias+Math.random()*40*noise;if(v>bv){bv=v;best=m}}return best||pool[0]}
 
-/* ---------- hint ---------- */
+/* ---------- hint / explain ---------- */
+async function coach(prompt,fallback){
+ if(!sampler){say(fallback);return}
+ $("bubble").classList.add("thinking");say("Coach mode: thinking");
+ try{const r=await sampler(prompt,{modelTier:"quick"});say((r.text||"").trim().slice(0,420)||fallback,"Coach tip by Claude")}catch(e){say(fallback)}
+ $("bubble").classList.remove("thinking")}
 $("hintBtn").onclick=async()=>{
+ if(mode==="learn")return explainPos();
  if(busy||pending||game.turn()!==userSide)return;
  const cands=bookNext(hist());
- if(!hintMove){const san=cands.length?(cands.find(c=>c.main)||cands[0]).san:engineMove(game.moves(),.2);hintMove=sanToMove(san)}
- if(hintStage===0)lose();hintStage=Math.min(2,hintStage+1);save();sfx("hint");render();
+ if(!hintMove){const san=cands.length?cands[0].san:engineMove(game.moves(),.2);hintMove=sanToMove(san)}
+ if(hintStage===0){lose();failed=true;if(mode==="speed")speed.score=Math.max(0,speed.score-1)}
+ hintStage=Math.min(2,hintStage+1);save();sfx("hint");render();
  if(hintStage===1){meme("","Hint 1 of 2","🕵️","Look at the glowing piece. Where does it want to go? Press Hint again to see.");return}
  meme("","Here's the move","💡",`${hintMove.san}${cands.length?" is the book move":" looks good"}.`);
- if(!sampler){say(cands.length?`${hintMove.san} follows ${cands.find(c=>c.san===hintMove.san).lines.join(" / ")}.`:`Try ${hintMove.san}. Develop pieces, control the centre, keep your king safe.`);return}
- $("bubble").classList.add("thinking");say("Coach mode: explaining");
- try{const r=await sampler(`You are a fun, encouraging chess coach for a beginner learning the ${opening.name} as ${userSide==="w"?"White":"Black"}. Moves so far: ${ctx()}. FEN: ${game.fen()}.
-The recommended move is ${hintMove.san}${cands.length?" (opening book: "+cands.find(c=>c.san===hintMove.san).lines.join(" / ")+")":""}. In at most 2 short sentences, explain the idea behind ${hintMove.san} in plain words, with a light meme-y tone. No markdown.`,{modelTier:"quick"});
-  say((r.text||"").trim().slice(0,320),"Coach tip by Claude")}catch(e){say(`${hintMove.san}: develop, fight for the centre, castle soon.`)}
- $("bubble").classList.remove("thinking")};
+ if(mode==="speed")return;
+ const nm=nameAt([...hist(),hintMove.san]);
+ coach(`You are a fun, encouraging chess coach for a beginner learning the ${opening.name} as ${userSide==="w"?"White":"Black"}. Moves so far: ${ctx()}. FEN: ${game.fen()}.
+The recommended move is ${hintMove.san}${nm?" (leads to: "+nm.name+")":""}. In at most 2 short sentences, explain the idea behind ${hintMove.san} in plain words, with a light meme-y tone. No markdown.`,
+ cands.length?`${hintMove.san} is the book move${nm?", heading into the "+nm.name:""}.`:`Try ${hintMove.san}. Develop pieces, control the centre, keep your king safe.`)};
 
-/* ---------- controls ---------- */
-function newGame(){token++;game=new Chess();marks.clear();userArrows=[];promo=null;anim=null;sel=null;legal=[];hintStage=0;hintMove=null;busy=false;pending=false;clean=true;wrong=new Set();
+/* ---------- Learn mode: walk a line, explore the tree ---------- */
+function startLearn(e){learnLine=e||null;token++;game=new Chess();redo=e?[...e.m].reverse():[];sel=null;legal=[];hintStage=0;hintMove=null;pending=false;busy=false;wrong=new Set();marks.clear();userArrows=[];
+ flipped=e?e.side==="b":flipped;
+ meme("","Learn mode","📖",e?`Step through the ${short(e.name)} with Next, or guess each move on the board.`:"Explore any opening: play moves for both sides and see what they're called.");
+ say(e?`The ${e.name}: ${pgn(e.m)}.`:"Every move you play is looked up in 3,865 named openings.");
+ render()}
+function learnMoved(mv){
+ const top=redo[redo.length-1];
+ if(top){if(top===mv.san){redo.pop();sfx("good");memeFrom("good","Correct! That's the move in this line.")}
+  else{redo=[];meme("wild","New path","🧭",`The line plays ${top} here. You're exploring a different branch now.`)}}
+ const e=BYKEY.get(hist().join(" "));if(e&&!top)meme("","Named position","🏷️",e.name);
+ render()}
+function learnStep(dir){if(dir<0){const u=game.undo();if(u){redo.push(u.san);sfx("rewind")}}
+ else if(dir>0&&redo.length){const mv=game.move(redo.pop());if(mv){anim=mv;moveSound(mv)}}
+ else if(dir===0){while(game.history().length){redo.push(game.undo().san)}sfx("rewind")}
+ sel=null;legal=[];hintStage=0;render()}
+function renderLearn(){const h=hist(),e=nameAt(h),kids=[...(TREE.get(h.join(" "))||new Map()).entries()].sort((a,b)=>b[1]-a[1]);
+ $("lnName").textContent=e?e.name:"Starting position";
+ const nx=redo[redo.length-1];
+ $("lnNote").textContent=kids.length?`${kids.length} book move${kids.length>1?"s":""} from this position.${nx?" Green arrow: next move of your line.":""}`:"No named openings continue from here. Try Back, or Train this to play it out.";
+ $("kids").innerHTML=kids.slice(0,40).map(([san,n])=>{const x=BYKEY.get([...h,san].join(" "))||nameAt([...h,san]);
+  return `<button class="kid${san===nx?" next":""}" data-san="${esc(san)}"><b>${esc((h.length%2?"…":(h.length/2+1)+". ")+san)}</b><span>${esc(x?x.name:"")}</span><small>${n}</small></button>`}).join("");
+ $("lnBack").disabled=!h.length;$("lnFwd").disabled=!redo.length;
+ const cur=e;$("lnStar").setAttribute("aria-pressed",String(!!(cur&&store.rep[cur.key])));$("lnStar").disabled=!cur;$("lnTrain").disabled=!cur}
+$("kids").addEventListener("click",ev=>{const b=ev.target.closest(".kid");if(!b)return;const mv=game.move(b.dataset.san);if(mv){anim=mv;moveSound(mv);learnMoved(mv)}});
+$("lnBack").onclick=()=>learnStep(-1);$("lnFwd").onclick=()=>learnStep(1);$("lnStart").onclick=()=>learnStep(0);
+$("lnTrain").onclick=()=>{const e=nameAt(hist());if(e){setOpening(fromDB(e));setMode("play")}};
+$("lnStar").onclick=()=>{const e=nameAt(hist());if(e){toggleRep(e);render()}};
+function explainPos(){const h=hist(),e=nameAt(h);sfx("hint");
+ coach(`You are a fun, encouraging chess coach. Position after: ${ctx()} (FEN ${game.fen()})${e?", known as the "+e.name+" (ECO "+e.eco+")":""}.
+In 3 short sentences for a beginner: what is this opening about, what is each side's plan, and one trap or typical mistake to watch for. Light, meme-y tone. No markdown.`,
+ e?`${e.name} (${e.eco}). Open this page inside Claude for a coach explanation of the plans.`:"Play some moves first, then ask again.")}
+
+/* ---------- Review: spaced repetition ---------- */
+const GAPS=[0,1,3,7,16,35,80];/* days until next review, by level */
+function toggleRep(e,side){const k=e.key;if(store.rep[k]){delete store.rep[k];say(`Removed ${e.name} from your review deck.`)}
+ else{store.rep[k]={key:k,name:e.name,side:side||e.side,box:0,due:Date.now(),n:0};say(`Added ${e.name} to your review deck. It's due now in Review.`);sfx("good")}
+ save();renderSide();if(!$("lib").hidden)renderLib();renderOpCard();renderReview()}
+function gradeRep(ok){const r=curRep&&store.rep[curRep.key];
+ if(r){r.n++;r.box=ok?Math.min(r.box+1,GAPS.length-1):0;r.due=Date.now()+(ok?GAPS[r.box]*864e5:10*6e4)}
+ store.xp+=ok?25:5;save();
+ if(ok){sfx("fanfare");confetti();meme("good","Nailed it!","✅",`Next review of this line in ${GAPS[r?r.box:1]} day${GAPS[r?r.box:1]===1?"":"s"}.`)}
+ else{sfx("bad");meme("bad","Needs work","🔁","This line comes back in 10 minutes. Practice makes permanent.")}
+ renderReview();setTimeout(()=>{if(mode==="review")nextReview()},1600)}
+function nextReview(){queue=dueList().sort((a,b)=>a.due-b.due);curRep=queue[0]||null;renderReview();
+ if(!curRep){token++;game=new Chess();busy=false;render();
+  meme("good",Object.keys(store.rep).length?"All caught up!":"Your deck is empty","😌",Object.keys(store.rep).length?"Nothing due right now. Come back later, or add more openings from the library.":"Open the library and tap ★ on openings you want to remember.");return}
+ setOpening(fromRep(curRep),true);newGame(true);
+ meme("","Review","🧠",`Play the ${short(curRep.name)} as ${curRep.side==="w"?"White":"Black"}. No hints = full marks.`)}
+function renderReview(){const all=Object.values(store.rep).sort((a,b)=>a.due-b.due),due=all.filter(r=>r.due<=Date.now()).length;
+ const when=r=>{const d=r.due-Date.now();return d<=0?"due":d<36e5?Math.ceil(d/6e4)+"m":d<864e5?Math.ceil(d/36e5)+"h":Math.ceil(d/864e5)+"d"};
+ $("reviewPanel").innerHTML=`<h2>Spaced-repetition review</h2>
+  <p class="empty">${due} due now · ${all.length} in your deck. Get a line right and it comes back later and later; miss it and it returns soon.</p>
+  ${curRep&&mode==="review"?`<p class="pgn">Now: <b>${esc(curRep.name)}</b></p>`:""}
+  <div class="row"><button class="btn go" id="rvStart" ${due?"":"disabled"}>${due?"Review "+due+" due":"Nothing due"}</button><button class="btn" id="rvLib">📚 Add openings</button></div>
+  ${all.length?`<ul class="replist">${all.map(r=>`<li><span title="${esc(r.name)}">${esc(r.name)}</span><span class="lvl" title="Level ${r.box} of 6">${"●".repeat(r.box)}${"○".repeat(6-r.box)} ${when(r)}</span><button class="mini" data-del="${esc(r.key)}" aria-label="Remove ${esc(r.name)}">✕</button></li>`).join("")}</ul>`:'<p class="empty">Your deck is empty. Tap ★ on any opening in the library, or on the opening card in Play.</p>'}`;
+ $("rvStart").onclick=()=>{sfx("start");nextReview()};$("rvLib").onclick=()=>openLib("all");
+ $("reviewPanel").querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{const e=BYKEY.get(b.dataset.del)||{key:b.dataset.del,name:store.rep[b.dataset.del].name};toggleRep(e)})}
+
+/* ---------- Speed run ---------- */
+const POOLS=[["featured","Featured course main lines"],["rep","My review deck"],["open","Open games"],["semi","Semi-open"],["closed","Closed games"],["indian","Indian defences"],["english","English"],["gambit","Gambits"],["all","All 3,865 openings"]];
+$("spPool").innerHTML=POOLS.map(p=>`<option value="${p[0]}">${p[1]}</option>`).join("");
+function speedPool(){const k=$("spPool").value;let L;
+ if(k==="featured")L=OPENINGS.map(o=>{const m=o.lines[0].moves;return BYKEY.get(m)||{key:m,m:m.split(" "),name:o.name+": "+o.lines[0].name,side:o.side,eco:""}});
+ else if(k==="rep")L=Object.values(store.rep).map(r=>BYKEY.get(r.key)).filter(Boolean);
+ else L=DB.filter(e=>k==="all"||(k==="gambit"?e.gambit:e.cat===k));
+ return L.filter(e=>e.m.length>=4&&e.m.length<=16)}
+function nextSpeed(){const L=speedPool();if(!L.length){stopSpeed("No openings in that pool yet.");return}
+ const e=pick(L);setOpening(fromDB(e,e.side,true),true);newGame(true);meme("","Go go go!","⚡",`${short(e.name)} as ${e.side==="w"?"White":"Black"}`)}
+function startSpeed(){speed={on:true,end:Date.now()+60000,score:0,timer:setInterval(tickSpeed,250)};$("spStart").textContent="Stop";sfx("start");nextSpeed();tickSpeed()}
+function tickSpeed(){const left=Math.max(0,speed.end-Date.now());$("spTime").textContent=Math.ceil(left/1000);$("spScore").textContent=speed.score;
+ if(speed.on&&mode==="speed")renderSide();if(speed.on&&left<=0)stopSpeed()}
+function stopSpeed(msg){clearInterval(speed.timer);const was=speed.on;speed.on=false;$("spStart").textContent="Start speed run";token++;busy=false;
+ if(!was)return;const best=speed.score>store.speedBest;if(best)store.speedBest=speed.score;store.xp+=speed.score;save();$("spBest").textContent=store.speedBest;
+ if(best){confetti();sfx("fanfare")}else sfx("lose");
+ meme(best?"good":"","Time!",best?"🏆":"⏱️",msg||`${speed.score} points${best?". New personal best!":". Best: "+store.speedBest}`);render()}
+$("spStart").onclick=()=>speed.on?stopSpeed():startSpeed();
+
+/* ---------- opening card (Play) ---------- */
+function renderOpCard(){const o=opening,e=o.entry,main=o.lines[0].m,inRep=e&&store.rep[e.key];
+ const done=(store.mastered[o.id]||[]).length,tot=o.kind==="course"?o.lines.length:1;
+ $("opCard").innerHTML=`<div>${o.eco?`<span class="eco">${esc(o.eco)}</span>`:""}<span class="chip">${o.kind==="course"?"Featured course · "+esc(o.level):esc(CATS.find(c=>c[0]===(e&&e.cat))?.[1]||"")}</span></div>
+  <h2 class="opname">${esc(o.name)}</h2>
+  ${o.blurb?`<p class="blurb">${esc(o.blurb)}</p>`:""}
+  <p class="pgn">${esc(pgn(main))}</p>
+  <p class="lnote">${o.kind==="course"?o.lines.length+" hand-picked lines":Math.max(0,o.lines.length-1)+" book lines branch from here"} · ${done}/${tot} mastered</p>
+  <div class="row"><div class="seg" role="group" aria-label="Play as"><button class="mini" data-as="w" aria-pressed="${o.side==="w"}">As White</button><button class="mini" data-as="b" aria-pressed="${o.side==="b"}">As Black</button></div>
+  <button class="mini" id="ocLib">📚 Change</button>${e?`<button class="mini" id="ocRep" aria-pressed="${!!inRep}">${inRep?"★ In review":"☆ Add to review"}</button><button class="mini" id="ocLearn">📖 Learn</button>`:""}</div>`;
+ $("opCard").querySelectorAll("[data-as]").forEach(b=>b.onclick=()=>{const s=b.dataset.as;if(s===opening.side)return;
+  setOpening(opening.kind==="course"?fromCourse(OPENINGS.find(x=>"c:"+x.id===opening.id),s):fromDB(opening.entry,s));newGame()});
+ $("ocLib").onclick=()=>openLib(o.kind==="course"?"featured":(e&&e.cat)||"all");
+ if(e){$("ocRep").onclick=()=>toggleRep(e,o.side);$("ocLearn").onclick=()=>{setMode("learn",e)}}}
+
+/* ---------- library ---------- */
+let libCat="featured",libSide="",libGambit=false,libLimit=150;
+function libFilter(){const q=$("q").value.trim().toLowerCase();
+ let L=libCat==="rep"?Object.values(store.rep).map(r=>BYKEY.get(r.key)).filter(Boolean):DB.filter(e=>libCat==="all"||libCat==="featured"||e.cat===libCat);
+ if(q){const words=q.split(/\s+/);L=(libCat==="rep"?L:DB).filter(e=>{const t=(e.eco+" "+e.name).toLowerCase();return words.every(w=>t.includes(w))})}
+ if(libSide)L=L.filter(e=>e.side===libSide);if(libGambit)L=L.filter(e=>e.gambit);return L}
+function vrow(e,flat){const inRep=!!store.rep[e.key];
+ return `<div class="vrow${flat?" flat":""}"><div><span class="eco">${esc(e.eco)}</span><b>${esc(flat?e.name:(e.v||"Main line"))}</b><small>${esc(pgn(e.m))} · for ${e.side==="w"?"White":"Black"}</small></div>
+  <div class="vbtns"><button class="mini" data-act="play" data-k="${esc(e.key)}">Play</button><button class="mini" data-act="learn" data-k="${esc(e.key)}">Learn</button><button class="mini" data-act="rep" data-k="${esc(e.key)}" aria-pressed="${inRep}" aria-label="${inRep?"Remove from":"Add to"} review deck">${inRep?"★":"☆"}</button></div></div>`}
+function renderLib(){
+ $("cats").innerHTML=CATS.map(([k,l])=>`<button class="mini" data-cat="${k}" aria-pressed="${k===libCat}">${l}</button>`).join("");
+ $("sides").querySelectorAll("[data-side]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.side===libSide)));
+ $("gambitsOnly").setAttribute("aria-pressed",String(libGambit));
+ const q=$("q").value.trim(),list=$("libList");
+ if(libCat==="featured"&&!q){$("libInfo").textContent=OPENINGS.length+" courses with hand-picked surprise lines";
+  list.innerHTML=`<div class="feat">${OPENINGS.filter(o=>!libSide||o.side===libSide).map(o=>`<div class="fcard"><h3>${esc(o.name)}</h3><p>${esc(o.blurb)}</p><p><b>${o.side==="w"?"White":"Black"} · ${esc(o.level)} · ${o.lines.length} lines</b></p><div class="vbtns"><button class="mini" data-act="course" data-k="${o.id}">Play course</button></div></div>`).join("")}</div>`;return}
+ const L=libFilter();$("libInfo").textContent=L.length.toLocaleString()+" openings"+(q&&libCat!=="rep"?" in all categories":"");
+ if(!L.length){list.innerHTML=`<p class="empty" style="padding:12px">${libCat==="rep"?"Your review deck is empty. Tap ☆ on any opening to add it.":"No openings match. Try fewer words, or another category."}</p>`;return}
+ if(q||libCat==="rep"){list.innerHTML=L.slice(0,libLimit).map(e=>vrow(e,true)).join("")+(L.length>libLimit?`<button class="btn more" id="libMore">Show more (${L.length-libLimit} left)</button>`:"");
+  const mb=$("libMore");if(mb)mb.onclick=()=>{libLimit+=150;renderLib()};return}
+ const fams=new Map();for(const e of L){let f=fams.get(e.fam);if(!f)fams.set(e.fam,f=[]);f.push(e)}
+ list.innerHTML=[...fams.entries()].sort((a,b)=>b[1].length-a[1].length).map(([f,es])=>`<details class="fam" data-fam="${esc(f)}"><summary><span>${esc(f)}</span><small>${es.length} line${es.length>1?"s":""} · ${esc(es[0].eco)}</small></summary><div class="vars"></div></details>`).join("");
+ list.querySelectorAll("details.fam").forEach(d=>d.addEventListener("toggle",()=>{if(!d.open)return;const v=d.querySelector(".vars");if(v.childElementCount)return;
+  v.innerHTML=(fams.get(d.dataset.fam)||[]).sort((a,b)=>a.m.length-b.m.length).map(e=>vrow(e,false)).join("")}))}
+let lastFocus=null;
+function openLib(cat){lastFocus=document.activeElement;if(cat)libCat=cat;libLimit=150;$("lib").hidden=false;document.body.style.overflow="hidden";renderLib();setTimeout(()=>$("q").focus({preventScroll:true}),30)}
+function closeLib(){$("lib").hidden=true;document.body.style.overflow="";if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+$("libBtn").onclick=()=>openLib();$("libClose").onclick=closeLib;
+$("lib").addEventListener("click",e=>{if(e.target===$("lib"))closeLib()});
+$("q").addEventListener("input",()=>{libLimit=150;clearTimeout(window.__qt);window.__qt=setTimeout(renderLib,120)});
+$("cats").addEventListener("click",e=>{const b=e.target.closest("[data-cat]");if(b){libCat=b.dataset.cat;libLimit=150;renderLib()}});
+$("sides").addEventListener("click",e=>{const b=e.target.closest("[data-side]");if(b){libSide=b.dataset.side;renderLib()}});
+$("gambitsOnly").onclick=()=>{libGambit=!libGambit;renderLib()};
+$("libList").addEventListener("click",ev=>{const b=ev.target.closest("[data-act]");if(!b)return;const a=b.dataset.act,k=b.dataset.k;
+ if(a==="course"){const o=OPENINGS.find(x=>x.id===k);setOpening(fromCourse(o));closeLib();setMode("play");return}
+ const e=BYKEY.get(k);if(!e)return;
+ if(a==="rep"){toggleRep(e);return}
+ closeLib();if(a==="play"){setOpening(fromDB(e));setMode("play")}else setMode("learn",e)});
+
+/* ---------- modes & controls ---------- */
+function setMode(m,arg){if(speed.on&&m!=="speed")stopSpeed();mode=m;document.body.className="m-"+m;
+ document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected",String(t.dataset.mode===m)));
+ $("hintBtn").lastChild.textContent=m==="learn"?"Explain":"Hint";$("undoBtn").lastChild.textContent=m==="learn"?"Back":"Undo";
+ try{localStorage.setItem("bob-mode",m)}catch(e){}
+ if(m==="play"){restoreOpening();newGame()}
+ else if(m==="learn"){const po=playOpening||opening;startLearn(arg||po.entry||{m:po.lines[0].m,name:po.name+": "+po.lines[0].name,side:po.side})}
+ else if(m==="review"){curRep=null;renderReview();if(dueList().length)nextReview();else{token++;game=new Chess();busy=false;render();meme("",Object.keys(store.rep).length?"All caught up!":"Build your deck","🧠",Object.keys(store.rep).length?"Nothing due right now. Come back later.":"Tap ☆ on openings in the library to add them here.")}}
+ else if(m==="speed"){token++;game=new Chess();busy=false;$("spBest").textContent=store.speedBest;render();meme("","Speed run","⏱️","Pick a pool of openings and hit Start. 60 seconds on the clock.")}}
+document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{sfx("move");setMode(t.dataset.mode)});
+let playOpening=null;
+function setOpening(o,temp){opening=o;if(!temp){playOpening=o;try{localStorage.setItem("bob-op2",JSON.stringify({id:o.id,side:o.side}))}catch(e){}}renderOpCard()}
+function restoreOpening(){if(playOpening&&opening!==playOpening){opening=playOpening;renderOpCard()}}
+function newGame(quiet){token++;game=new Chess();marks.clear();userArrows=[];promo=null;anim=null;sel=null;legal=[];hintStage=0;hintMove=null;busy=false;pending=false;clean=true;failed=false;wrong=new Set();doneKeys=new Set();
  userSide=opening.side;flipped=userSide==="b";
- meme("","Let's go!",userSide==="w"?"🫵":"🛡️",userSide==="w"?`You're White. Play the first move of the ${opening.name}.`:`You're Black. Claude opens, you answer with the ${opening.name}.`);
- say(pick(["Good luck. You'll need it. 😏","I've read every chess book. Probably.","Let's see what you've got.","Prepare to be surprised."]));
+ if(!quiet){meme("","Let's go!",userSide==="w"?"🫵":"🛡️",userSide==="w"?`You're White. Play the first move of the ${short(opening.name)}.`:`You're Black. Claude opens, you answer with the ${short(opening.name)}.`);
+  say(pick(["Good luck. You'll need it. 😏","I've read every chess book. Probably.","Let's see what you've got.","Prepare to be surprised."]))}
  render();opponent()}
-$("newBtn").onclick=()=>{sfx("start");newGame()};
+$("newBtn").onclick=()=>{sfx("start");if(mode==="learn")startLearn(learnLine);else if(mode==="review")nextReview();else if(mode==="speed")startSpeed();else newGame()};
 function setMute(m){muted=m;$("muteBtn").textContent=m?"🔇":"🔊";$("muteBtn").setAttribute("aria-pressed",String(m));try{localStorage.setItem("bob-mute",m?"1":"0")}catch(e){}if(!m)sfx("move")}
 $("muteBtn").onclick=()=>setMute(!muted);setMute(muted);
 function setTheme(i){const t=THEMES[i]||THEMES[0];document.documentElement.style.setProperty("--lt",t[1]);document.documentElement.style.setProperty("--dk",t[2]);
@@ -505,22 +823,27 @@ $("themes").innerHTML=THEMES.map((t,i)=>`<button class="th" style="--a:${t[1]};-
 $("themes").querySelectorAll(".th").forEach((b,i)=>b.onclick=()=>{setTheme(i);sfx("move")});
 {let ti=0;try{ti=+localStorage.getItem("bob-theme")||0}catch(e){}setTheme(ti)}
 $("lastArrow").onchange=render;
-document.addEventListener("keydown",e=>{if(e.target.matches("input,select,textarea")||e.ctrlKey||e.metaKey||e.altKey)return;
- const k=e.key.toLowerCase();if(k==="h")$("hintBtn").click();else if(k==="u"||k==="arrowleft"){if(!$("undoBtn").disabled)$("undoBtn").click()}
- else if(k==="f")$("flipBtn").click();else if(k==="n")$("newBtn").click();else if(k==="m")$("muteBtn").click();else if(k==="escape"&&promo){promo=null;render()}});
+document.addEventListener("keydown",e=>{
+ if(!$("lib").hidden){if(e.key==="Escape")closeLib();return}
+ if(e.target.matches("input,select,textarea")||e.ctrlKey||e.metaKey||e.altKey)return;
+ const k=e.key.toLowerCase();
+ if(mode==="learn"&&(k==="arrowleft"||k==="arrowright")){learnStep(k==="arrowleft"?-1:1);e.preventDefault();return}
+ if(k==="h")$("hintBtn").click();else if(k==="u"||k==="arrowleft"){if(!$("undoBtn").disabled)$("undoBtn").click()}
+ else if(k==="f")$("flipBtn").click();else if(k==="n")$("newBtn").click();else if(k==="m")$("muteBtn").click();else if(k==="l"||k==="/"){e.preventDefault();openLib()}else if(k==="escape"&&promo){promo=null;render()}});
 $("flipBtn").onclick=()=>{flipped=!flipped;render()};
-$("undoBtn").onclick=()=>{if(busy)return;sfx("rewind");token++;promo=null;pending=false;hintStage=0;hintMove=null;sel=null;legal=[];
+$("undoBtn").onclick=()=>{if(busy)return;if(mode==="learn")return learnStep(-1);if(strict())return;sfx("rewind");token++;promo=null;pending=false;hintStage=0;hintMove=null;sel=null;legal=[];
  game.undo();wrong.delete(hist().length);if(game.turn()!==userSide&&hist().length){game.undo();wrong.delete(hist().length)}
+ doneKeys=new Set([...doneKeys].filter(k=>k.split(" ").length<=hist().length));
  if(game.turn()!==userSide)opponent();meme("","Rewind","⏪","Time travel is legal here.");render()};
 $("wheels").onchange=render;
 $("chaos").oninput=()=>{const v=+$("chaos").value;$("chaosV").textContent=v===0?"pure theory":v<=15?"a little spicy ("+v+"%)":v<=35?"spicy ("+v+"%)":"absolute chaos ("+v+"%)"};
-$("opSel").innerHTML=OPENINGS.map(o=>`<option value="${o.id}">${o.name} (as ${o.side==="w"?"White":"Black"})</option>`).join("");
-$("opSel").onchange=()=>{setOpening($("opSel").value);newGame()};
-function setOpening(id){opening=OPENINGS.find(o=>o.id===id)||OPENINGS[0];$("opSel").value=opening.id;$("blurb").textContent=opening.blurb;
- $("chips").innerHTML=`<span class="chip">Play as ${opening.side==="w"?"White":"Black"}</span><span class="chip">${opening.level}</span><span class="chip">${opening.lines.length} lines</span>`;
- try{localStorage.setItem("bob-op",opening.id)}catch(e){}}
-let saved=null;try{saved=localStorage.getItem("bob-op")}catch(e){}
-setOpening(saved||"italian");$("chaos").oninput();newGame();
+$("libCount").textContent=DB.length.toLocaleString()+" openings";
+{let saved=null;try{saved=JSON.parse(localStorage.getItem("bob-op2")||"null")}catch(e){}
+ let o=null;if(saved&&saved.id){if(saved.id.startsWith("c:")){const c=OPENINGS.find(x=>"c:"+x.id===saved.id);if(c)o=fromCourse(c,saved.side)}
+  else if(saved.id.startsWith("e:")){const e=BYKEY.get(saved.id.slice(2));if(e)o=fromDB(e,saved.side)}}
+ setOpening(o||fromCourse(OPENINGS[0]))}
+$("chaos").oninput();$("spBest").textContent=store.speedBest;
+{let m="play";try{m=localStorage.getItem("bob-mode")||"play"}catch(e){}setMode(["play","learn","review","speed"].includes(m)?m:"play")}
 if(window.claude&&claude.use)claude.use("sample").then(s=>{sampler=s;$("src").textContent=s?"Moves and tips by Claude":"Claude not available here, local brain plays off-book moves"}).catch(()=>{$("src").textContent="Local brain mode"});
 else $("src").textContent="Local brain mode (open in Claude for Claude's moves)";
 }

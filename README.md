@@ -2,7 +2,14 @@
 
 A meme-powered chess opening trainer. Pick an opening, play the moves yourself, and Claude plays back as a human-like opponent who sometimes goes off-book to surprise you.
 
-- **9 openings, 33 lines**: Italian, Ruy Lopez, Queen's Gambit, London (as White); Sicilian Najdorf, Caro-Kann, French, King's Indian, Stafford Gambit (as Black).
+- **3,865 named openings** from the Lichess chess-openings database (CC0), in a searchable library sorted into categories (Open, Semi-open, Closed, Indian, English, Réti, Flank), then by family (149 families) and variation, with ECO codes, side and gambit filters.
+- **9 featured courses** with hand-picked surprise lines: Italian, Ruy Lopez, Queen's Gambit, London (as White); Sicilian Najdorf, Caro-Kann, French, King's Indian, Stafford Gambit (as Black).
+- **Four modes**:
+  - *Play*: you play the opening, Claude replies with book moves and known sidelines from the database, sometimes going fully off-book.
+  - *Learn*: step through a line move by move or guess each move; an explorer lists every named continuation from the current position.
+  - *Review*: spaced repetition. Star openings to build a deck; a perfect run pushes the next review out (1, 3, 7, 16, 35, 80 days), a miss brings it back in 10 minutes.
+  - *Speed run*: 60 seconds of random openings from a pool you choose.
+- **Live opening names**: the status bar names the position after every move.
 - **Surprise level slider**: how often the opponent leaves the book.
 - **Claude as opponent**: when opened as a Claude artifact, Claude picks off-book moves and trash-talks. Elsewhere a small local engine fills in.
 - **Real SVG pieces**, six board themes, slide animations, drag-and-drop, promotion picker, captured-pieces tray with material count.
